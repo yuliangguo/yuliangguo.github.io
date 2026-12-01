@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:05.727
+We present SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning.
+
+2
+00:00:05.967 --> 00:00:11.886
+In multi-task post-training, cross-task gradient conflict can severely break certain skills.
+
+3
+00:00:12.126 --> 00:00:19.197
+Our diagnostic reveals that alignment shifts across flow noise and localizes inside specific modules.
+
+4
+00:00:19.436 --> 00:00:25.782
+SuGA aligns gradients both forward and backward inside one lightweight consolidated policy.
+
+5
+00:00:26.617 --> 00:00:32.024
+Single-task specialists perform well, but multiply checkpoint storage across tasks.
+
+6
+00:00:32.264 --> 00:00:38.268
+Pooling demos into naive multi-task training severely breaks vulnerable skills.
+
+7
+00:00:38.508 --> 00:00:47.918
+For instance, Sweep drops from 55% to 2%, and physical π0.5 (RTC) drops by 45 points.
+
+8
+00:00:48.158 --> 00:00:55.485
+SuGA resolves this interference in one consolidated model, recovering 35 points on real robots.
+
+9
+00:00:56.317 --> 00:01:02.614
+First, we measure pairwise gradient alignment between training task i and validation task j.
+
+10
+00:01:02.854 --> 00:01:08.092
+Positive synergy lowers validation loss, whereas negative conflict raises it.
+
+11
+00:01:08.332 --> 00:01:14.869
+Summing over validation tasks across eight flow-noise bins reveals a clear shift across noise levels.
+
+12
+00:01:15.109 --> 00:01:21.454
+Turn mug and Hang mug conflict at low noise, yet become strong synergistic donors at high noise.
+
+13
+00:01:22.283 --> 00:01:29.354
+Guided by this gain map, forward surgery upweights cooperative donor tasks such as Hang mug and Turn mug.
+
+14
+00:01:29.624 --> 00:01:35.585
+Meanwhile, conditional flow schedules steer those donor tasks into the high-noise synergy zone.
+
+15
+00:01:36.417 --> 00:01:42.883
+Yet forward sampling alone is not enough: pairwise conflicts still persist after optimal scheduling.
+
+16
+00:01:43.123 --> 00:01:54.012
+On ABC-Sim π0.5, forward sampling lifts success from 37.0% to 40.8%, leaving room for backward surgery.
+
+17
+00:01:54.252 --> 00:02:02.965
+Moreover, conflict reaches 30.5% inside Language, while concatenated global gradients mask it at 0%.
+
+18
+00:02:03.783 --> 00:02:09.892
+Backward surgery pairs soft task–module trunk gates with lightweight routed LoRA adapters.
+
+19
+00:02:10.162 --> 00:02:17.660
+Trunk gates damp conflicting updates while LoRA keeps full gradients — adding under 4.2% active parameters.
+
+20
+00:02:18.483 --> 00:02:27.282
+Across all benchmarks and backbones, SuGA consistently beats naive multi-tasking — up to +9.8 points on ABC-Sim.
+
+21
+00:02:27.552 --> 00:02:35.561
+On RoboTwin 2.0, the forward controller alone with 0% added parameters gains up to +13.0 points.
+
+22
+00:02:35.831 --> 00:02:46.635
+On physical ABC-Real with training-time RTC (†), SuGA gains +35.0 points on π0.5† and +11.7 on XR-1†.
+
+23
+00:02:47.450 --> 00:02:57.037
+Per physical task on π0.5†, naive multi-tasking collapses to 0% on Pens and Caps, while SuGA rescues both.
+
+24
+00:02:57.307 --> 00:03:06.490
+On XR-1†, SuGA beats three separate specialists on every task — Legos, Pens, and Caps — at 66.7% mean.
+
+25
+00:03:07.317 --> 00:03:13.571
+Watch autonomous closed-loop rollouts on π0.5†, starting with mid-air pen insertion.
+
+26
+00:03:14.454 --> 00:03:22.655
+In naive multi-tasking, cross-task conflict disrupts alignment, dropping success to 0% over 20 trials.
+
+27
+00:03:23.538 --> 00:03:30.374
+SuGA preserves precise bimanual insertion — reaching 30% success and beating the specialist.
+
+28
+00:03:32.250 --> 00:03:41.219
+On bottle cap unscrewing with 15× fewer demos, naive multi-tasking grasps the bottle but stalls on rotation.
+
+29
+00:03:43.964 --> 00:03:50.437
+SuGA restores multi-turn wrist unscrewing, lifting success from 0% to 50%.
+
+30
+00:03:55.250 --> 00:04:02.299
+On color Lego sorting, Vision and Language conflict makes naive multi-tasking drop bricks in the wrong bin.
+
+31
+00:04:04.395 --> 00:04:10.719
+SuGA removes semantic confusion, sorting all four bricks cleanly for 85% success.
+
+32
+00:04:14.483 --> 00:04:22.578
+In summary, under in-domain synergy, the forward controller alone enhances transfer with 0% added parameters.
+
+33
+00:04:22.848 --> 00:04:31.177
+With a broad in-domain prior, targeted surgery adapts ABC-DiT†, while gains are marginal on strong XR-1†.
+
+34
+00:04:31.447 --> 00:04:39.606
+Under task conflict and prior domain gap, full SuGA resolves multi-module conflict and beats XR-1† specialists.

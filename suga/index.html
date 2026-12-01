@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning</title>
+<meta name="description" content="SuGA diagnoses cross-task gradient conflict across flow-noise levels and network modules, rescuing multi-task collapse and surpassing single-task specialists inside one lightweight consolidated policy.">
+<meta name="author" content="Aditya Dutt, Rong Xue, Benjamin J Kolligs, Junjie Ye, Yuliang Guo">
+<meta name="theme-color" content="#0D1821">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261130a">
+<link rel="stylesheet" href="css/style.css?v=20261130a">
+</head>
+<body>
+
+<a class="skip" href="#tldr">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="SuGA, back to top"><span class="mark-bar" aria-hidden="true"></span><span>SuGA</span></a>
+  <nav aria-label="Links">
+    <a href="#tldr">TL;DR</a>
+    <a href="#video">Teaser</a>
+    <a href="#problem">1 · Problem</a>
+    <a href="#forward">2.1 · Forward</a>
+    <a href="#backward">2.2 · Backward</a>
+    <a href="#results">3 · Results</a>
+    <a href="#recipe">4 · Recipe</a>
+    <a href="suga_arxiv.pdf" target="_blank" rel="noopener">Paper PDF</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="top">
+  <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/img/hero.jpg">
+    <source src="assets/video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-copy wrap">
+    <div class="hero-venue">arXiv 2026 &nbsp;&middot;&nbsp; Multi-Task Robot Learning</div>
+    <h1>SuGA</h1>
+    <p class="hero-title">Surgical Gradient Alignment for Multi-Task Robot Learning</p>
+    <div class="hero-authors">
+      <span>Aditya Dutt<sup>1</sup></span>
+      <span>Rong Xue<sup>1</sup></span>
+      <span>Benjamin J Kolligs<sup>1</sup></span>
+      <a href="https://junjieye.com/" target="_blank" rel="noopener">Junjie Ye<sup>1,2</sup></a>
+      <a href="https://yuliangguo.github.io/">Yuliang Guo<sup>1</sup></a>
+    </div>
+    <div class="hero-affils">
+      <span><sup>1</sup>Maven Robotics</span>
+      <span class="affil-sep">&middot;</span>
+      <span><sup>2</sup>University of Southern California</span>
+    </div>
+    <div class="hero-actions">
+      <a class="hero-btn primary" href="suga_arxiv.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4V1.5zm5 1.2V5.5h2.8L9 2.7zM5.8 8h5.4v1.2H5.8V8zm0 2.4h5.4v1.2H5.8v-1.2z"/></svg>
+        <span>Paper (PDF)</span>
+      </a>
+      <a class="hero-btn" href="#video">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>
+        <span>Overview Video</span>
+      </a>
+      <a class="hero-btn" href="#physical">
+        <span>Physical Rollouts</span>
+      </a>
+      <a class="hero-btn" href="#bibtex">
+        <span>BibTeX</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-foot wrap">
+    <div class="hero-meta">
+      <span class="hero-speed" aria-label="3x fast play"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 1.5v9L7.8 6zm7.2 0v9L15 6z"/></svg>3×</span>
+      <span>Closed-loop autonomous bimanual execution on I2RT YAM-Ultra</span>
+    </div>
+  </div>
+</section>
+
+<aside class="rail" id="rail" aria-label="On this page">
+  <nav>
+    <a href="#tldr">TL;DR</a>
+    <a href="#video">Teaser video</a>
+    <a href="#problem">1 · Problem</a>
+    <a href="#forward">2.1 · Forward surgery</a>
+    <a href="#backward">2.2 · Backward surgery</a>
+    <a href="#results">3.1 · Overall results</a>
+    <a href="#physical">3.2 · Physical robot</a>
+    <a href="#recipe">4 · Recipe</a>
+    <a href="#bibtex">BibTeX</a>
+    <a href="suga_arxiv.pdf" target="_blank" rel="noopener">Paper PDF ↗</a>
+  </nav>
+</aside>
+
+<article class="post">
+
+  <!-- ==================== TL;DR ==================== -->
+  <section class="tldr-box" id="tldr" aria-label="Paper summary">
+    <div class="tldr-label">TL;DR</div>
+    <ul class="tldr-list">
+      <li><b>Problem:</b> Separate specialists multiply checkpoint storage, while in naive multi-task post-training certain skills can be significantly broken (e.g., <i>Sweep</i> 55% → 2% and <i>Plates</i> 83% → 57% in simulation; physical <i>Pens</i> &amp; <i>Caps</i> → 0%).</li>
+      <li><b>Diagnosis:</b> Cross-task gradient alignment flips sign across <b>flow-noise levels <i>t</i></b> and localizes inside <b>specific network modules</b>—while whole-model gradient concatenation masks localized conflict (0.0% global vs. 30.5% in Language).</li>
+      <li><b>Method:</b> <span class="brand-inline">SuGA</span> pairs a <b>forward Gibbs task–flow curriculum</b> (0% added params) with <b>backward module trunk gates</b> and <b>lightweight routed LoRA</b> inside one consolidated policy (+0.15%–4.2% active params; 4.1×–5.0× smaller than specialists).</li>
+      <li><b>Results:</b> Recovers <b>51%–93%</b> of the specialist gap across Sim &amp; Real (+35.0 pts on physical π<sub>0.5</sub><sup>†</sup>), unlocks <b>+13.0 pts</b> over MT (+16.5 over ST) with 0% added params on RoboTwin XR-1, and <b>surpasses 3× specialists on all physical tasks</b> on XR-1<sup>†</sup> (66.7% vs. 56.7%).</li>
+    </ul>
+  </section>
+
+  <!-- ==================== TEASER VIDEO ==================== -->
+  <figure class="fig" id="video">
+    <video id="overviewVideo" controls playsinline preload="metadata" poster="assets/img/overview.jpg?v=20261130a" style="display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#f5f5f4;border:1px solid #e2e2df" aria-label="Narrated teaser and physical robot showcase video">
+      <source src="suga_overview_video.mp4?v=20261130a" type="video/mp4">
+      <track kind="captions" src="assets/video/overview.vtt" srclang="en" label="English" default>
+    </video>
+    <figcaption>Narrated overview &amp; physical robot showcase (4:40, with voiceover &amp; subtitles): walks step-by-step from the multi-task skill breakdown (<b>1</b>) → flow-noise diagnosis &amp; forward task–flow surgery (<b>2.1</b>) → modular conflict diagnosis &amp; backward surgery (<b>2.2</b>) → overall cross-benchmark results, clean physical bimanual results, &amp; synchronized 3-camera π<sub>0.5</sub><sup>†</sup> rollouts (<b>3</b>) → our 3-regime recipe (<b>4</b>).</figcaption>
+  </figure>
+
+  <!-- ==================== 1. PROBLEM ==================== -->
+  <div class="col sec-head" id="problem">
+    <span class="q-kicker">1 · Problem</span>
+    <h2 class="q-title">In multi-task post-training, certain skills can be significantly broken</h2>
+    <p>Training <i>N</i> separate specialists scales linearly in checkpoint storage and deployment cost, yet pooling multi-task demonstrations into one shared policy causes cross-task gradient interference that severely degrades or collapses vulnerable skills. <span class="brand-inline">SuGA</span> resolves this interference inside one lightweight policy.</p>
+  </div>
+
+  <figure class="fig">
+    <div class="story-stage" id="fig1Stage">
+      <div class="story-head">
+        <h3>Multi-Task Post-Training Gap &amp; Surgical Recovery</h3>
+        <p>Auto-cycling through Single-Task Specialists → Naive MT Collapse → <span class="brand-inline">SuGA</span> Recovery (click any stage or hover to inspect).</p>
+      </div>
+
+      <div class="f1-loop-bar" id="f1LoopBar" role="tablist" aria-label="Animation stages">
+        <button type="button" class="f1-step active" data-beat="0">
+          <span class="st-kicker">Stage 1 · Separate Checkpoints</span>
+          <span class="st-label">Single-Task Specialists (<i>N</i>×)</span>
+          <span class="st-prog"></span>
+        </button>
+        <button type="button" class="f1-step" data-beat="1">
+          <span class="st-kicker">Stage 2 · Pooled Demos</span>
+          <span class="st-label">Naive MT Collapse (1 model)</span>
+          <span class="st-prog"></span>
+        </button>
+        <button type="button" class="f1-step" data-beat="2">
+          <span class="st-kicker">Stage 3 · Surgical Alignment</span>
+          <span class="st-label">MT + SuGA Improvements (Ours)</span>
+          <span class="st-prog"></span>
+        </button>
+      </div>
+
+      <div class="f1-live-status" id="f1LiveStatus">
+        <span id="f1LiveText"><b>Stage 1/3 · Specialists:</b> Strong per-task performance across benchmarks, but requires training &amp; deploying <i>N</i>× separate models.</span>
+        <span class="f1-live-tag" id="f1LoopState">AUTO-LOOP</span>
+      </div>
+
+      <div class="story-two">
+        <div class="story-card">
+          <div>
+            <h4>Mean Strict Success (%)</h4>
+            <p class="sub"><span style="display:inline-block;width:11px;height:11px;background:#F0F0F0;border:1px solid #333;border-radius:2px;vertical-align:-1px;margin-right:4px"></span> Specialists (<i>N</i>× models) &nbsp;&nbsp; <span style="display:inline-block;width:11px;height:11px;background:#BDBDBD;border:1px solid #333;border-radius:2px;vertical-align:-1px;margin-right:4px"></span> Naive MT &nbsp;&nbsp; <span style="display:inline-block;width:11px;height:11px;background:#73A5C6;border:1.8px solid #244B63;border-radius:2px;vertical-align:-1px;margin-right:4px"></span> <b style="color:#244B63">MT + SuGA (Ours)</b></p>
+            <div class="f1-rows" id="f1BarsHost"></div>
+          </div>
+          <div class="task-strip" id="f1TaskStrip" aria-label="ABC-Sim manipulation tasks"></div>
+        </div>
+
+        <div class="story-card">
+          <div>
+            <h4>Per-Task Breakdown on ABC-Sim · π<sub>0.5</sub> (RTC)</h4>
+            <p class="sub"><i>Sweep</i> drops <b>55% → 2%</b> under Naive MT, then rebounds to <b>35%</b> with <span class="brand-inline">SuGA</span> while <i>Turn mug</i> beats its specialist (<b>64% &gt; 50%</b>).</p>
+          </div>
+          <svg id="f1RadarSvg" viewBox="0 0 440 360" style="width:100%;height:auto;overflow:visible" role="img" aria-label="Per-task success radar"></svg>
+        </div>
+      </div>
+
+      <div class="story-takeaway">
+        <b>Next Question:</b> <i>Why</i> do pooled updates break specific skills while helping others—and how can we harvest cross-task synergy without sacrificing task-specific precision?
+      </div>
+    </div>
+  </figure>
+
+  <!-- ==================== 2. DIAGNOSIS & METHOD ==================== -->
+  <div class="col sec-head" id="method">
+    <span class="q-kicker">2 · Diagnosis &amp; Method</span>
+    <h2 class="q-title">Two-part gradient diagnosis drives forward &amp; backward surgery</h2>
+    <p>An online validation probe reveals two structural properties of multi-task flow gradients: (<b>2.1</b>) alignment flips sign across <b>flow-noise levels <i>t</i></b>, motivating a parameter-free forward task–flow curriculum; and (<b>2.2</b>) severe residual conflict localizes inside <b>specific modules</b>, motivating selective trunk gating with lightweight routed LoRA.</p>
+  </div>
+
+  <!-- ========== 2.1 FLOW-NOISE ALIGNMENT -> FORWARD SURGERY ========== -->
+  <div class="sub-sec first" id="forward">
+    <div class="sub-sec-top">
+      <span class="sub-kicker">2.1 · When Gradients Align Across Flow Noise</span>
+      <span class="stage-tag subtle">Diagnosis 2.1a → Forward Surgery 2.1b</span>
+    </div>
+    <h3>Validation gain shifts sharply across flow-noise levels → Joint task–flow sampling</h3>
+    <p>We first test how a training update on task <i>i</i> at flow-noise bin <i>b</i> affects held-out validation loss across all tasks—and immediately turn that signal into our forward sampling distribution <b><i>q</i>*(<i>i</i>, <i>t</i>) = <i>p</i>*(<i>i</i>) π*(<i>t</i> | <i>i</i>)</b>.</p>
+  </div>
+
+  <!-- 2.1a Diagnosis: Pairwise GA -> Sum Over Val Tasks -> 5x8 Flow-Noise Gain -->
+  <figure class="fig">
+    <div class="story-stage" id="probeStage">
+      <div class="story-head-row">
+        <div class="story-head">
+          <h3>2.1a · Diagnosis: Validation Gain Across (Task <i>i</i> × Flow-Noise Bin <i>b</i>)</h3>
+          <p>1. Measure pairwise gradient alignment GA(<i>i</i> → <i>j</i>) &nbsp;→&nbsp; 2. Sum over all validation tasks ∑<sub><i>j</i></sub> GA(<i>i</i> → <i>j</i>) &nbsp;→&nbsp; 3. Observe opposite flow-noise trends across tasks.</p>
+        </div>
+        <span class="hm-legend"><span style="color:#A8423B">Conflict (&lt; 0)</span><i class="hm-bar"></i><span style="color:#244B63">Synergy (&gt; 0)</span></span>
+      </div>
+
+      <div class="story-two equal">
+        <div class="story-card">
+          <div>
+            <h4>1 · Pairwise Gradient Alignment (Train <i>i</i>, Val <i>j</i>)</h4>
+            <p class="sub">Compare training gradient <i>g</i><sub>tr</sub>(<i>i</i>) with held-out validation gradient <i>g</i><sub>val</sub>(<i>j</i>) to test whether updating on task <i>i</i> helps (<b style="color:#244B63">GA &gt; 0</b>) or hurts (<b style="color:#A8423B">GA &lt; 0</b>) validation task <i>j</i>.</p>
+          </div>
+          <svg id="gaPairSvg" viewBox="0 0 460 228" style="width:100%;height:auto" role="img" aria-label="Pairwise gradient alignment between a train task and validation task"></svg>
+        </div>
+
+        <div class="story-card">
+          <div>
+            <h4>2 · Overall Validation Gain = Sum Over Val Tasks</h4>
+            <p class="sub" id="probeDetailSub">Each training task's net contribution at noise bin <i>b</i> is the <b>sum of GA over all validation tasks</b>: ∑<sub><i>j</i></sub> GA(<i>i</i> → <i>j</i>).</p>
+          </div>
+          <svg id="gaSumSvg" viewBox="0 0 460 228" style="width:100%;height:auto" role="img" aria-label="Training task contribution summed across all validation tasks"></svg>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+          <div style="flex:1;min-width:280px">
+            <h4>3 · Flow-Noise Level Flips Each Task's Validation Gain</h4>
+            <p class="sub" id="gaFlowSub">Hover or click any (task <i>i</i>, bin <i>b</i>) cell: <i>Hang mug</i> &amp; <i>Turn mug</i> hurt at low noise (<i>b</i><sub>1</sub>) yet become strong donors at high noise (<i>b</i><sub>6</sub>–<i>b</i><sub>8</sub>).</p>
+          </div>
+          <span class="f1-live-tag" id="probeScanStatus">AUTO-SCANNING (i, b)</span>
+        </div>
+        <svg id="gaFlowSvg" viewBox="0 0 920 218" style="width:100%;height:auto" role="img" aria-label="Validation gain across train tasks and flow-noise levels"></svg>
+      </div>
+    </div>
+  </figure>
+
+  <div class="flow-connector" aria-hidden="true">
+    <div class="flow-connector-box"><span class="fc-arr">↓</span><span><b>Causal Step 2.1a → 2.1b:</b> Because donor tasks peak at high noise while hurting at low noise, <span class="brand-inline">SuGA</span> optimizes <b><i>q</i>*(<i>i</i>, <i>t</i>) = <i>p</i>*(<i>i</i>) π*(<i>t</i> | <i>i</i>)</b> jointly</span></div>
+  </div>
+
+  <!-- 2.1b Forward Surgery: Adapted Task Weights + Conditional Flow-Noise Density -->
+  <figure class="fig">
+    <div class="story-stage" id="fwdStage">
+      <div class="story-head-row">
+        <div class="story-head">
+          <h3>2.1b · Forward Surgery: Joint Task–Flow Curriculum <i>q</i>*(<i>i</i>, <i>t</i>) = <i>p</i>*(<i>i</i>) π*(<i>t</i> | <i>i</i>)</h3>
+          <p>Closed-form KL-regularized Gibbs update upweights cooperative donor tasks and steers their sampling mass into high-noise synergy bins—with <b>0% added model parameters</b>.</p>
+        </div>
+        <span class="stage-tag">0% Added Parameters</span>
+      </div>
+
+      <div class="f3-toolbar" id="f3Toolbar">
+        <div class="f3-mode-grp">
+          <span class="f3-grp-lbl">Forward Mode:</span>
+          <button type="button" class="f3-btn on" data-qmode="suga">SuGA Curriculum q*(i, t)</button>
+          <button type="button" class="f3-btn" data-qmode="unif">Uniform Baseline q₀(i, t)</button>
+        </div>
+        <div class="f3-task-grp" id="f3TaskBtns">
+          <span class="f3-grp-lbl">Inspect Task:</span>
+        </div>
+      </div>
+
+      <div class="story-two">
+        <div class="story-card">
+          <div>
+            <h4>1 · Adapted Task Weights <i>p</i>*(<i>i</i>) vs. Uniform 20%</h4>
+            <p class="sub">Click or hover any task bar to cross-highlight its flow-noise schedule and backward module gates in <b>2.2b</b>.</p>
+          </div>
+          <svg id="fwdBarsSvg" viewBox="0 0 440 248" style="width:100%;height:auto" role="img" aria-label="Adapted task weights"></svg>
+        </div>
+
+        <div class="story-card">
+          <div>
+            <h4>2 · Conditional Flow-Noise Schedule π*(<i>t</i> | <i>i</i>)</h4>
+            <p class="sub">Distinct color &amp; dash profiles separate all 5 tasks; donor curves (<i>Hang mug</i>, <i>Turn mug</i>) surge cleanly inside the high-noise synergy zone (<i>b</i><sub>6</sub>–<i>b</i><sub>8</sub>).</p>
+          </div>
+          <svg id="fwdCurveSvg" viewBox="0 0 460 258" style="width:100%;height:auto" role="img" aria-label="Conditional flow-noise densities"></svg>
+          <div class="f3-readout" id="f3FwdReadout"></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <!-- ========== 2.2 RESIDUAL & MODULAR CONFLICT -> BACKWARD SURGERY ========== -->
+  <div class="sub-sec" id="backward">
+    <div class="sub-sec-top">
+      <span class="sub-kicker">2.2 · Where Residual Conflict Persists Inside Modules</span>
+      <span class="stage-tag subtle">Diagnosis 2.2a → Backward Surgery 2.2b</span>
+    </div>
+    <h3>Why forward sampling alone is not enough → Selective module gates &amp; routed LoRA</h3>
+    <p>In cooperative in-domain regimes (<i>RoboTwin 2.0</i>), the parameter-free forward controller <b>2.1b</b> is all we need. Under sharper task conflict or domain gap, however, non-negative weights <i>q</i>*(<i>i</i>, <i>t</i>) ≥ 0 cannot cancel opposing gradient directions—and conflict localizes inside specific modules.</p>
+  </div>
+
+  <!-- 2.2a Diagnosis: Residual Conflict + Ablation + Module Forest -->
+  <figure class="fig">
+    <div class="story-stage">
+      <div class="story-head-row">
+        <div class="story-head">
+          <h3>2.2a · Diagnosis: Persistent Residual Conflict &amp; Module-Localized Interference</h3>
+          <p><b>Finding 1:</b> Opposing pairwise gradients persist even after optimal <i>q</i>*(<i>i</i>, <i>t</i>) sampling. &nbsp;·&nbsp; <b>Finding 2:</b> Conflict concentrates in specific modules while global concatenation masks it to 0.0%.</p>
+        </div>
+        <span class="hm-legend"><span style="color:#A8423B">Conflict (&lt; 0)</span><i class="hm-bar"></i><span style="color:#244B63">Synergy (&gt; 0)</span></span>
+      </div>
+
+      <div class="story-two equal">
+        <div class="story-card">
+          <div>
+            <h4>1a · Severe Task Conflict Persists After Joint Sampling</h4>
+            <p class="sub">Schedule-integrated pairwise alignment <i>S</i>(<i>j</i> ← <i>i</i>) = ∑<sub><i>b</i></sub> π*(<i>b</i> | <i>i</i>) <i>A</i>(<i>j</i> ← <i>i</i>, <i>b</i>) on π<sub>0.5</sub> (Language L17): <i>Turn</i> &amp; <i>Hang mug</i> still oppose <i>Sweep</i> &amp; <i>Plates</i> (<b style="color:#A8423B">−0.20 to −0.37</b>).</p>
+          </div>
+          <svg id="f2ResidSvg" viewBox="0 0 460 242" style="width:100%;height:auto" role="img" aria-label="Persistent pairwise task conflict after joint task-flow sampling"></svg>
+        </div>
+
+        <div class="story-card">
+          <div>
+            <h4>1b · Controlled Ablation: Why Both LoRA &amp; Gating Matter</h4>
+            <p class="sub">On ABC-Sim (π<sub>0.5</sub>), routed LoRA without gating still leaves the shared trunk exposed (41.2%); pairing <b>routed LoRA + task×module gating</b> unlocks <b>46.8% SR</b> (+6.0 pts over forward only).</p>
+          </div>
+          <svg id="f2AblSvg" viewBox="0 0 460 242" style="width:100%;height:auto" role="img" aria-label="Ablation motivating routed LoRA and modular gradient gating"></svg>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+          <div style="flex:1;min-width:280px">
+            <h4>2 · Mutual Conflict Differs Sharply Across Modules — Masked Globally</h4>
+            <p class="sub" id="f2ModSub">On π<sub>0.5</sub> (ABC-Sim), <b style="color:#A8423B">Language Layer 17 suffers 30.5% conflict</b> while Vision, Flow Expert, and Heads stay ≤1.0%—yet concatenating all modules masks conflict to <b>0.0%</b>.</p>
+          </div>
+          <div class="f3-mode-grp" id="f2SetupBtns">
+            <button type="button" class="f3-btn on" data-setup="pi05_sim">π0.5 · ABC-Sim</button>
+            <button type="button" class="f3-btn" data-setup="dit_abc_sim">ABC-DiT (RTC) · Sim</button>
+            <button type="button" class="f3-btn" data-setup="pi05_abc_real">π0.5 (RTC) · Real</button>
+            <button type="button" class="f3-btn" data-setup="xr1_abc_real">XR-1 (RTC) · Real</button>
+          </div>
+        </div>
+        <svg id="fig2ForestSvg" viewBox="0 0 940 278" style="width:100%;height:auto" role="img" aria-label="Module-to-module conflict variation and global masking plot"></svg>
+      </div>
+    </div>
+  </figure>
+
+  <div class="flow-connector" aria-hidden="true">
+    <div class="flow-connector-box"><span class="fc-arr">↓</span><span><b>Causal Step 2.2a → 2.2b:</b> Throttle conflicting updates on shared trunk <i>W<sub>m</sub></i> via gate α<sub><i>i</i></sub><sup>(<i>m</i>)</sup> while preserving 1.00× task gradients in lightweight routed LoRA Δ<i>W<sub>m</sub></i><sup>(<i>i</i>)</sup></span></div>
+  </div>
+
+  <!-- 2.2b Backward Surgery: Closed-Loop Architecture + Two-Path Backprop + Gate Matrix -->
+  <figure class="fig">
+    <div class="story-stage" id="bwdStage">
+      <div class="story-head-row">
+        <div class="story-head">
+          <h3>2.2b · Backward Surgery: Selective Trunk Gating &amp; Lightweight Routed LoRA</h3>
+          <p>Online probe &amp; trunk gates are training-only; at deployment, task-routed LoRA adds just <b>+0.15%–4.2% active parameters</b> inside one consolidated policy (<b>4.1×–5.0× smaller</b> than separate specialists).</p>
+        </div>
+        <span class="stage-tag">1 Policy · +0.15%–4.2% Active LoRA</span>
+      </div>
+
+      <!-- Closed-Loop Policy & Online Alignment Probe -->
+      <div class="f3-arch-card">
+        <div class="f3-arch-top">
+          <h4>1 · Closed-Loop Policy &amp; Online Alignment Probe (Unifies 2.1b &amp; 2.2b)</h4>
+          <span><b>Solid (───▶):</b> Forward &amp; backward pass &nbsp;·&nbsp; <b>Dashed (- - ▶):</b> Training-only probe updates <i>q</i>*(<i>i</i>, <i>t</i>) &amp; α<sub><i>i</i></sub><sup>(<i>m</i>)</sup> (click any module)</span>
+        </div>
+        <svg id="f3ArchSvg" viewBox="0 0 920 184" style="width:100%;height:auto" role="img" aria-label="Online modular policy and alignment probe loop"></svg>
+      </div>
+
+      <!-- Two-Path Backprop + Interactive Gate Matrix -->
+      <div class="story-two">
+        <div class="story-card">
+          <div>
+            <h4>2 · Per-Module Two-Path Backpropagation</h4>
+            <p class="sub">Forward output <i>h</i><sub>out</sub> = <i>W<sub>m</sub>h</i><sub>in</sub> + Δ<i>W<sub>m</sub></i><sup>(<i>i</i>)</sup><i>h</i><sub>in</sub>: backward trunk gradient scales by α<sub><i>i</i></sub><sup>(<i>m</i>)</sup> while routed LoRA keeps 1.00×.</p>
+          </div>
+          <svg id="bwdFlowSvg" viewBox="0 0 460 224" style="width:100%;height:auto" role="img" aria-label="Two-path backward gradient surgery"></svg>
+          <div class="f3-readout" id="f3BwdReadout"></div>
+        </div>
+
+        <div class="story-card">
+          <div>
+            <h4>3 · Interactive Module × Task Gate Matrix α<sub><i>i</i></sub><sup>(<i>m</i>)</sup></h4>
+            <p class="sub">Click or hover any cell: Coral (&lt; 0.80) damps trunk conflict; Steel Blue (1.00) keeps synergistic modules wide open.</p>
+            <div class="gate-grid" id="bwdGateGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <!-- ==================== 3. EXPERIMENTS ==================== -->
+  <div class="col sec-head" id="results">
+    <span class="q-kicker">3 · Experiments</span>
+    <h2 class="q-title">Consistent gains across 3 benchmarks &amp; 3 policy backbones</h2>
+    <p>We evaluate <span class="brand-inline">SuGA</span> across two five-task simulation benchmarks (<b>ABC-Sim</b>, <b>RoboTwin 2.0</b>) and physical bimanual manipulation on <b>I2RT YAM-Ultra</b> (<b>ABC-Real</b>: <i>Sort Legos</i>, <i>Insert Pens</i>, <i>Unscrew Caps</i>, 20 autonomous trials/task). Throughout Sections 3 &amp; 4, <b><sup>†</sup> indicates training-time Real-Time Chunking (RTC)</b>.</p>
+  </div>
+
+  <!-- ========== 3.1 OVERALL CROSS-BENCHMARK SUMMARY (PAPER FIG. 6) ========== -->
+  <div class="sub-sec first">
+    <div class="sub-sec-top">
+      <span class="sub-kicker">3.1 · Overall Cross-Benchmark Summary</span>
+      <span class="stage-tag subtle">3 Benchmarks × 3 Backbones</span>
+    </div>
+    <h3>Recovering specialist performance—and surpassing it—with a single policy</h3>
+    <p>Before diving into individual physical tasks, compare mean strict success rates (%) across all three evaluation suites: <span class="brand-inline">SuGA</span> consistently outperforms naive multi-tasking (+2.4 to +35.0 pts) and surpasses separate specialists on both <b>RoboTwin 2.0</b> (with 0% added params) and <b>ABC-Real XR-1<sup>†</sup></b>.</p>
+  </div>
+
+  <figure class="fig">
+    <div class="chart trio" id="overallChart"></div>
+    <div class="legend" id="overallLegend"></div>
+    <figcaption>Cross-benchmark mean strict task success (%): (<b>a</b>) 5-task ABC-Sim across 100 seeded worlds/task, (<b>b</b>) 5-task RoboTwin 2.0 using the forward controller only (0% added parameters), and (<b>c</b>) 3-task physical ABC-Real across 20 autonomous trials/task (<sup>†</sup> = training-time RTC).</figcaption>
+  </figure>
+
+  <!-- ========== 3.2 PHYSICAL BIMANUAL PER-TASK BREAKDOWN & ROLLOUTS ========== -->
+  <div class="sub-sec" id="physical">
+    <div class="sub-sec-top">
+      <span class="sub-kicker">3.2 · Physical Bimanual Robot Breakdown &amp; Rollouts</span>
+      <span class="stage-tag subtle">Strict Task Success (%) · 20 Trials / Task</span>
+    </div>
+    <h3>Rescuing 0% skill collapse on π<sub>0.5</sub><sup>†</sup> &amp; beating all 3× specialists on XR-1<sup>†</sup></h3>
+    <p>Under natural task conflict and severe data imbalance (<i>Legos</i> 4,528 demos vs. <i>Pens</i> 800 &amp; <i>Caps</i> 299), naive multi-tasking on <b>π<sub>0.5</sub><sup>†</sup></b> collapses to <b>0%</b> on both precision skills, whereas <span class="brand-inline">SuGA</span> rescues all three (+35.0 pts mean). On <b>XR-1<sup>†</sup></b>, <span class="brand-inline">SuGA</span> beats 3× separate specialists on <b>every single task</b> (66.7% vs. 56.7%).</p>
+  </div>
+
+  <figure class="fig">
+    <div class="chart duo" id="realChart"></div>
+    <div class="legend" id="realLegend"></div>
+    <figcaption>Physical ABC-Real per-task strict autonomous task success (%) across 20 closed-loop trials per task on I2RT YAM-Ultra (<sup>†</sup> = training-time RTC).</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <div class="fs" id="fs">
+      <div class="fs-top">
+        <div class="fs-tabs" id="fsTabs" role="tablist" aria-label="Select physical robot task"></div>
+      </div>
+      <div class="fs-views single" id="fsViews"></div>
+      <div class="fs-bar">
+        <div class="fs-read" id="fsRead"></div>
+        <div class="fs-ctrl">
+          <button type="button" class="play" id="fsSpd05" onclick="window.setCompSpeed(0.5)">0.5×</button>
+          <button type="button" class="play on" id="fsSpd1" onclick="window.setCompSpeed(1)">1×</button>
+          <button type="button" class="play" id="fsSpd2" onclick="window.setCompSpeed(2)">2×</button>
+          <button type="button" class="play on" onclick="window.syncRestartComp()">Restart</button>
+        </div>
+      </div>
+    </div>
+    <figcaption>Synchronized 3-policy × 3-camera physical rollouts (overhead + left/right wrists). Standalone 1080p MP4s are in <a href="comparisons/pi05_pens_st_vs_mt_vs_suga.mp4"><code>comparisons/</code></a>.</figcaption>
+  </figure>
+
+  <div class="col">
+    <span class="sub-kicker" style="margin-top:8px">Complete Quantitative Reference Tables</span>
+    <div class="tbl-wrap"><table id="realTbl"></table></div>
+    <p class="cap">Table 1 · Physical ABC-Real strict success % (mean stage progress % in parentheses; <sup>†</sup> indicates training-time RTC).</p>
+    <div class="tbl-wrap"><table id="simTbl"></table></div>
+    <p class="cap">Table 2 · ABC-Sim per-task strict success % across 100 seeded worlds/task (<sup>†</sup> indicates training-time RTC).</p>
+    <div class="tbl-wrap"><table id="rtTbl"></table></div>
+    <p class="cap">Table 3 · RoboTwin 2.0 strict success % using forward curriculum only (0% added parameters).</p>
+  </div>
+
+  <!-- ==================== 4. DIAGNOSTIC RECIPE & CONCLUSION ==================== -->
+  <div class="col sec-head" id="recipe">
+    <span class="q-kicker">4 · Conclusion &amp; Policy–Benchmark Recipe</span>
+    <h2 class="q-title">Probe prescribes minimal surgery for each regime</h2>
+    <p>Across 3 policy backbones and 3 benchmarks, <span class="brand-inline">SuGA</span>'s alignment probe automatically identifies which regime a post-training workload falls into and activates only the surgery needed:</p>
+  </div>
+
+  <figure class="fig">
+    <div class="regime-grid">
+      <div class="regime-card">
+        <span class="regime-tag">Regime 1 · In-Domain Synergy</span>
+        <div class="regime-head">
+          <h3>In-Domain Synergy</h3>
+          <p class="rbench">RoboTwin 2.0 (π<sub>0.5</sub> &amp; XR-1)</p>
+        </div>
+        <div class="regime-box">
+          <small>Probe Diagnosis</small>
+          Tasks align synergistically across shared action modules while per-task data underfits visual variation.
+        </div>
+        <div class="regime-arrow" aria-hidden="true"><svg viewBox="0 0 16 24"><line x1="8" y1="2" x2="8" y2="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="8,23 2.5,14.5 13.5,14.5" fill="currentColor"/></svg></div>
+        <div class="regime-box rx">
+          <small>Prescribed Surgery</small>
+          <strong>Forward Controller ONLY</strong>
+          <b>0% added parameters</b>—forward <span style="white-space:nowrap">task–flow</span> curriculum alone harvests cross-task synergy and beats 5× specialists.
+        </div>
+        <div class="regime-gain">
+          <span>+9.5 pts (π<sub>0.5</sub>)</span>
+          <span>+13.0 pts (XR-1)</span>
+        </div>
+      </div>
+
+      <div class="regime-card">
+        <span class="regime-tag">Regime 2 · In-Domain Broad Prior</span>
+        <div class="regime-head">
+          <h3>In-Domain Broad Prior</h3>
+          <p class="rbench">ABC-Sim (ABC-DiT<sup>†</sup> &amp; XR-1<sup>†</sup>)</p>
+        </div>
+        <div class="regime-box">
+          <small>Probe Diagnosis</small>
+          <b>ABC-DiT<sup>†</sup>:</b> Localized Vision/Cond. conflict (<span style="white-space:nowrap">45%–50%</span>), DiT synergistic.<br>
+          <b>XR-1<sup>†</sup>:</b> Strong in-domain prior keeps conflict minimal (≤13%).
+        </div>
+        <div class="regime-arrow" aria-hidden="true"><svg viewBox="0 0 16 24"><line x1="8" y1="2" x2="8" y2="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="8,23 2.5,14.5 13.5,14.5" fill="currentColor"/></svg></div>
+        <div class="regime-box rx">
+          <small>Prescribed Surgery</small>
+          <strong>Targeted / Minimal Surgery</strong>
+          Adapt only conflicted modules (<b>+0.15% active LoRA</b> on ABC-DiT<sup>†</sup>); minimal intervention when prior is already aligned (XR-1<sup>†</sup>).
+        </div>
+        <div class="regime-gain">
+          <span>+5.6 pts (ABC-DiT<sup>†</sup>)</span>
+          <span>+2.4 pts (XR-1<sup>†</sup>)</span>
+        </div>
+      </div>
+
+      <div class="regime-card featured">
+        <span class="regime-tag">Regime 3 · Multi-Module Conflict</span>
+        <div class="regime-head">
+          <h3>Natural Task Conflict + Domain Gap</h3>
+          <p class="rbench">ABC-Sim (π<sub>0.5</sub><sup>†</sup>) &amp; ABC-Real (π<sub>0.5</sub><sup>†</sup> &amp; XR-1<sup>†</sup>)</p>
+        </div>
+        <div class="regime-box">
+          <small>Probe Diagnosis</small>
+          Natural conflict in tasks + domain gap from prior data trigger <b>severe multi-module conflicts</b> across Vision, Language, &amp; DiT (<span style="white-space:nowrap">37%–58%</span>).
+        </div>
+        <div class="regime-arrow" aria-hidden="true"><svg viewBox="0 0 16 24"><line x1="8" y1="2" x2="8" y2="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="8,23 2.5,14.5 13.5,14.5" fill="currentColor"/></svg></div>
+        <div class="regime-box rx">
+          <small>Prescribed Surgery</small>
+          <strong>Full Forward + Backward SuGA</strong>
+          Joint curriculum + modular gates + lightweight routed LoRA (<b><span style="white-space:nowrap">+1.0%–4.2%</span> active params</b>, <b><span style="white-space:nowrap">4.1×–5.0×</span> smaller</b> than specialists)—beats ST on all 3 physical tasks with XR-1<sup>†</sup>.
+        </div>
+        <div class="regime-gain">
+          <span>ABC-Sim: +9.0 pts (π<sub>0.5</sub><sup>†</sup>)</span>
+          <span>ABC-Real: +35.0 (π<sub>0.5</sub><sup>†</sup>) · +11.7 pts (XR-1<sup>†</sup>)</span>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <!-- ==================== BIBTEX ==================== -->
+  <div class="col sec-head" id="bibtex">
+    <span class="q-kicker">Citation</span>
+    <h2 class="q-title">BibTeX</h2>
+    <div class="bib-box">
+      <button type="button" class="copy-btn" id="copyBibBtn">Copy BibTeX</button>
+      <pre id="bibCode">@article{dutt2026suga,
+  title   = {SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning},
+  author  = {Dutt, Aditya and Xue, Rong and Kolligs, Benjamin J and Ye, Junjie and Guo, Yuliang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+
+</article>
+
+</main>
+
+<footer class="foot">
+  <div class="col">
+    <b>SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning</b> &nbsp;&middot;&nbsp;
+    Aditya Dutt, Rong Xue, Benjamin J Kolligs, <a href="https://junjieye.com/" target="_blank" rel="noopener">Junjie Ye</a>, <a href="https://yuliangguo.github.io/">Yuliang Guo</a>
+    &nbsp;&middot;&nbsp; Maven Robotics &amp; USC &nbsp;&middot;&nbsp; <a href="suga_arxiv.pdf" target="_blank" rel="noopener">Paper PDF</a>
+  </div>
+</footer>
+
+<script src="js/main.js?v=20261130a" defer></script>
+</body>
+</html>
