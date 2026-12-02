@@ -7,9 +7,9 @@
 <meta name="description" content="SuGA diagnoses cross-task gradient alignment across flow-noise levels and network modules, rescuing multi-task skill collapse and surpassing single-task specialists inside one lightweight consolidated policy.">
 <meta name="author" content="Aditya Dutt, Rong Xue, Benjamin J Kolligs, Junjie Ye, Yuliang Guo">
 <meta name="theme-color" content="#0D1821">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261130d">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261202c">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261130d">
+<link rel="stylesheet" href="css/style.css?v=20261202c">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 </head>
@@ -147,7 +147,7 @@
 
   <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig1_problem.svg?v=20261202a" alt="2x2 radar matrix comparing Single-Task Specialists, Naive Multi-Task, and SuGA across ABC-Sim pi0.5, Physical ABC-Real pi0.5, RoboTwin 2.0 Randomized XR-1, and Physical ABC-Real XR-1">
+      <img class="fig-svg" src="assets/figs/fig1_problem.svg?v=20261202c" alt="2x2 comparison of Single-Task Specialists, Naive Multi-Task, and SuGA across ABC-Sim pi0.5, Physical ABC-Real pi0.5, RoboTwin 2.0 Randomized XR-1, and Physical ABC-Real XR-1">
     </div>
     <p class="fig-caption">
       <strong>Two multi-task failure modes across simulated and physical skill profiles</strong> (${}^\dagger$RTC; Rand.: domain-randomized). <strong>Left — Failure Mode 1 ($\pi_{0.5}^\dagger$):</strong> When tasks clash, naïve $\mathrm{MT}$ collapses vulnerable skills in both simulation <strong>(a)</strong> (<em>Sweep</em>: $55\% \to 2\%$) and physical deployment <strong>(b)</strong> (<em>Pens</em> &amp; <em>Caps</em>: $\to 0\%$), where <span class="brand-inline">SuGA</span> rescues collapsed skills and tops specialists on <em>Turn mug</em> ($64\%$) and <em>Legos</em> ($85\%$). <strong>Right — Failure Mode 2 (5B XR-1):</strong> Even without aggregate collapse, uniform $\mathrm{MT}$ masks per-task regressions while leaving positive transfer untapped; <span class="brand-inline">SuGA</span> gains $+12.8$ points ($+18.8$ over $\mathrm{ST}$) with <strong>zero added parameters</strong> on RoboTwin 2.0 <strong>(c)</strong> and surpasses $3\times$ separate specialists across <strong>all</strong> physical tasks on ABC-Real <strong>(d)</strong> ($66.7\%$).
@@ -203,7 +203,7 @@
 
   <figure class="fig-med">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig2_1_pairwise_ga.svg?v=20261130d" alt="First-order pairwise gradient alignment geometry and 5 by 5 pairwise task matrix on ABC-Sim">
+      <img class="fig-svg" src="assets/figs/fig2_1_pairwise_ga.svg?v=20261202c" alt="First-order pairwise gradient alignment geometry and 5 by 5 pairwise task matrix on ABC-Sim">
     </div>
     <p class="fig-caption">
       <strong>Step 2.1: Pairwise $(i \to j)$ alignment.</strong> Directional agreement between $g^{\mathrm{tr}}_i$ and $g^{\mathrm{val}}_j$ governs first-order validation transfer, revealing cooperative pairs (blue) alongside conflicting pairs (coral) across ABC-Sim tasks.
@@ -246,7 +246,7 @@
 
   <figure class="fig-med">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig2_2_flow_span.svg?v=20261130d" alt="Cross-task gradient alignment trajectories flipping sign across 8 flow-noise bins">
+      <img class="fig-svg" src="assets/figs/fig2_2_flow_span.svg?v=20261202c" alt="Cross-task gradient alignment trajectories flipping sign across 8 flow-noise bins">
     </div>
     <p class="fig-caption">
       <strong>Step 2.2: Flow-noise dependence.</strong> Task-level reweighting alone is too coarse: <em>Hang mug</em> and <em>Turn mug</em> conflict at low noise ($b_1\text{--}b_2$), yet surge into strong cross-task synergy at high noise ($b_6\text{--}b_8$).
@@ -296,7 +296,7 @@
   <!-- Contraction 1: 4-D Tensor -> Validation Gain G(i, b) -->
   <figure class="fig-wide" id="fig4DGain">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig2_3a_tensor_to_gain.svg?v=20261130d" alt="Contraction 1: 4-D Alignment Tensor contracting over modules and target tasks into 2-D Task-Flow Validation Gain matrix G(i, b)">
+      <img class="fig-svg" src="assets/figs/fig2_3a_tensor_to_gain.svg?v=20261202c" alt="Contraction 1: 4-D Alignment Tensor contracting over modules and target tasks into 2-D Task-Flow Validation Gain matrix G(i, b)">
     </div>
     <p class="fig-caption">
       <strong>4-D Tensor $\to$ Validation Gain $G(i, b) = \sum_j w_j \bar{A}_{j,i,b}$.</strong> Contracting target tasks $j$ and shared modules $m$ maps each $(\text{task } i, \text{flow bin } b)$ cell to its net validation gain across all tasks, highlighting strong donor synergy in $b_6\text{--}b_8$.
@@ -314,7 +314,7 @@
   <!-- Contraction 2: 4-D Tensor -> Layer-Wise Conflict -->
   <figure class="fig-wide" id="fig4DConflict">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig2_3b_tensor_to_conflict.svg?v=20261130d" alt="Contraction 2: 4-D Alignment Tensor sliced per module to reveal localized Language conflict versus 0.0% global masking">
+      <img class="fig-svg" src="assets/figs/fig2_3b_tensor_to_conflict.svg?v=20261202c" alt="Contraction 2: 4-D Alignment Tensor sliced per module to reveal localized Language conflict versus 0.0% global masking">
     </div>
     <p class="fig-caption">
       <strong>4-D Tensor $\to$ Layer-Wise Conflict.</strong> On $\pi_{0.5}$ (ABC-Sim), <em>Language Layer 17</em> exhibits <strong>$30.5\%$ conflict</strong> while Vision and Flow Expert remain cooperative ($\le 1.0\%$)—yet concatenating all shared parameters masks conflict to <strong>$0.0\%$</strong>. On physical hardware, localized module conflict reaches $36.8\%\text{--}58.0\%$.
@@ -371,7 +371,7 @@
     </div>
 
     <div class="fig-card soft">
-      <img class="fig-svg" src="assets/figs/fig3_1_forward_suga.svg?v=20261130d" alt="Forward Surgery: compact context thumbnail of G(i, b) driving adapted task marginal p*(i) and conditional flow schedule pi*(t | i)">
+      <img class="fig-svg" src="assets/figs/fig3_1_forward_suga.svg?v=20261202c" alt="Forward Surgery: compact context thumbnail of G(i, b) driving adapted task marginal p*(i) and conditional flow schedule pi*(t | i)">
     </div>
   </div>
 
@@ -410,7 +410,7 @@
     </div>
 
     <div class="fig-card soft">
-      <img class="fig-svg" src="assets/figs/fig3_2_backward_suga.svg?v=20261130d" alt="Backward Surgery: compact context thumbnail of localized conflict driving two-path module backpropagation and the 4 by 5 online gate matrix alpha">
+      <img class="fig-svg" src="assets/figs/fig3_2_backward_suga.svg?v=20261202c" alt="Backward Surgery: compact context thumbnail of localized conflict driving two-path module backpropagation and the 4 by 5 online gate matrix alpha">
     </div>
   </div>
 
@@ -429,7 +429,7 @@
       </p>
     </div>
     <div class="fig-card soft">
-      <img class="fig-svg" src="assets/figs/fig3_3_closed_loop.svg?v=20261130d" alt="Closed-loop online SuGA training architecture connecting modular policy backbone and periodic alignment probe">
+      <img class="fig-svg" src="assets/figs/fig3_3_closed_loop.svg?v=20261202c" alt="Closed-loop online SuGA training architecture connecting modular policy backbone and periodic alignment probe">
     </div>
   </div>
 
@@ -503,7 +503,7 @@
 
   <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig4_1_overall_results.svg?v=20261202a" alt="Cross-backbone and cross-benchmark strict success summary across ABC-Sim, RoboTwin 2.0, and Physical ABC-Real">
+      <img class="fig-svg" src="assets/figs/fig4_1_overall_results.svg?v=20261202c" alt="Cross-backbone and cross-benchmark strict success summary across ABC-Sim, RoboTwin 2.0, and Physical ABC-Real">
     </div>
     <p class="fig-caption">
       <strong>Cross-backbone and cross-benchmark summary (mean strict success %).</strong> <strong>(a) ABC-Sim:</strong> SuGA recovers $51\%\text{--}95\%$ of the specialist gap on conflicted backbones and beats both ST and MT on XR-1$^\dagger$ ($70.8\%$). <strong>(b) RoboTwin 2.0:</strong> forward controller alone ($0\%$ added params) boosts domain-randomized manipulation by $+8.4$ and $+12.8$ pts over MT. <strong>(c) Physical ABC-Real:</strong> $+35.0$ pts rescue on $\pi_{0.5}^{\dagger}$ and $+10.0$ pts above $3\times$ specialists on XR-1$^\dagger$.
@@ -529,7 +529,7 @@
 
   <figure class="fig-med" style="max-width:780px">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig4_2_ablation.svg?v=20261130d" alt="Controlled component ablation on ABC-Sim pi0.5 comparing forward curriculum, routed LoRA, global gate, and full SuGA">
+      <img class="fig-svg" src="assets/figs/fig4_2_ablation.svg?v=20261202c" alt="Controlled component ablation on ABC-Sim pi0.5 comparing forward curriculum, routed LoRA, global gate, and full SuGA">
     </div>
     <p class="fig-caption">
       <strong>Controlled component ablation on ABC-Sim ($\pi_{0.5}$).</strong> Module-specific trunk gating outperforms a single global task gate ($46.8\%$ vs. $44.4\%$) because global concatenation masks localized Language conflict.
@@ -549,7 +549,7 @@
 
   <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig4_3_physical_results.svg?v=20261130d" alt="Physical ABC-Real per-task autonomous success rates for pi0.5 and XR-1">
+      <img class="fig-svg" src="assets/figs/fig4_3_physical_results.svg?v=20261202c" alt="Physical ABC-Real per-task autonomous success rates for pi0.5 and XR-1">
     </div>
     <p class="fig-caption">
       <strong>Physical ABC-Real per-task strict success (%) across 20 autonomous trials per task.</strong> Coral labels denote $0\%$ skill collapse under naïve pooled multi-task training.
@@ -706,6 +706,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261202a" defer></script>
+<script src="js/main.js?v=20261202c" defer></script>
 </body>
 </html>
