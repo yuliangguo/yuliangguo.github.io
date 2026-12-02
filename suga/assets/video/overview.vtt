@@ -1,101 +1,125 @@
 WEBVTT
 
 1
-00:00:00.300 --> 00:00:08.502
-SuGA uncovers flow sign flips & masked module conflict — aligning multi-task policies in one model.
+00:00:00.350 --> 00:00:10.090
+SuGA: Surgical Gradient Alignment — resolving multi-task conflict in one lightweight policy.
 
 2
-00:00:09.250 --> 00:00:18.735
-Specialists multiply checkpoints; naive pooling drops Sweep to 2% and physical π0.5† by 45 pts.
+00:00:11.117 --> 00:00:21.276
+On simulated ABC-Sim (π0.5†), specialists excel, yet naive multi-task pooling collapses precision Sweep.
 
 3
-00:00:18.915 --> 00:00:26.445
-SuGA recovers +35.0 pts on real robots. Why do standard multi-task optimizers fail to prevent this?
+00:00:21.966 --> 00:00:28.517
+In a single checkpoint, SuGA rescues Sweep and even surpasses the Turn mug specialist.
 
 4
-00:00:27.017 --> 00:00:33.056
-First, cross-task transfer is not static — static task-pair averages blur opposite noise regimes.
+00:00:29.307 --> 00:00:38.587
+Physical ABC-Real (π0.5†) shows the same trend: naive pooling collapses Pens and Caps to zero.
 
 5
-00:00:33.236 --> 00:00:40.112
-Along flow noise t ∈ [0, 1], Hang & Turn mug conflict in fine contact yet surge as high-noise donors.
+00:00:39.277 --> 00:00:48.419
+Again, one SuGA policy rescues both collapsed skills and beats specialists on Legos and Pens.
 
 6
-00:00:40.683 --> 00:00:47.886
-Second, 30.5%–58% module conflict is masked down to 0.0% under whole-model concatenation.
+00:00:49.483 --> 00:00:56.320
+Tasks help each other when gradients align in synergy, and hurt when gradients oppose in conflict.
 
 7
-00:00:48.066 --> 00:00:54.927
-Aligned layers hide localized clashes from global optimizers, while un-gated LoRA leaves trunks exposed.
+00:00:56.930 --> 00:01:04.892
+Across flow denoising — from fine contact to coarse reach — cross-task alignment shifts smoothly.
 
 8
-00:00:55.483 --> 00:01:03.717
-In Method, unifying summary Ā[i,j,b,m] contracts to gain G(i, b), driving a 0%-param Gibbs curriculum.
+00:01:05.652 --> 00:01:12.632
+Turn mug and Hang mug conflict during fine contact, yet flip into strong donors at high noise.
 
 9
-00:01:03.897 --> 00:01:10.528
-Forward schedules steer donors to high-noise synergy bins, though q* ≥ 0 cannot cancel module clash.
+00:01:13.650 --> 00:01:21.251
+Second, cross-task conflict localizes sharply inside specific modules such as Language and Vision.
 
 10
-00:01:11.083 --> 00:01:17.943
-Module slices of Ā set soft trunk gates α_i^(m), paired with lightweight routed LoRA (1.00× grad).
+00:01:21.861 --> 00:01:28.416
+Under whole-model concatenation, aligned high-norm layers dominate and mask this conflict completely.
 
 11
-00:01:18.123 --> 00:01:24.872
-Updated online every K = 2000 steps (<2% training cost, <4.2% params, 0% inference latency).
+00:01:29.026 --> 00:01:37.153
+This blinds global multi-task optimizers, while un-gated LoRA still lets conflict corrupt shared trunks.
 
 12
-00:01:25.417 --> 00:01:34.614
-SuGA beats naive MT across 3 benchmarks & 3 backbones — up to +13.0 pts on RoboTwin 2.0 (0% params).
+00:01:38.150 --> 00:01:48.601
+In Method, unifying summary Ā drives Forward Surgery — upweighting cooperative donor tasks.
 
 13
-00:01:34.794 --> 00:01:41.675
-Ablation confirms forward + module gates stack (+9.8 pts), while physical robots gain up to +35.0 pts.
+00:01:49.261 --> 00:01:57.686
+Conditional flow schedules steer donors into high-noise synergy, with zero added parameters.
 
 14
-00:01:42.250 --> 00:01:50.238
-On physical π0.5†, SuGA rescues 0% collapse on Pens and Caps, lifting mean success from 20% to 55%.
+00:01:58.683 --> 00:02:08.597
+Backward Surgery damps conflicting trunk updates via soft gates while routed LoRA keeps full capacity.
 
 15
-00:01:50.418 --> 00:01:57.387
-On physical XR-1†, one SuGA policy surpasses 3× specialists on every task at 66.7% mean.
+00:02:09.257 --> 00:02:16.989
+Updated online throughout training, gates selectively throttle conflicted layers at zero inference cost.
 
 16
-00:01:58.000 --> 00:02:05.763
-In closed-loop pen insertion (π0.5†), cross-task conflict collapses naive multi-tasking to 0%.
+00:02:17.983 --> 00:02:27.458
+On simulated ABC-Sim, SuGA consistently recovers multi-task performance across all policy backbones.
 
 17
-00:02:07.783 --> 00:02:13.132
-SuGA preserves precise mid-air insertion — reaching 30% success and beating the specialist.
+00:02:28.268 --> 00:02:37.996
+On RoboTwin 2.0, forward scheduling alone surpasses both naive MT and specialists (0% added params).
 
 18
-00:02:16.833 --> 00:02:23.460
-On bottle cap unscrewing (15× fewer demos), naive MT grasps the bottle but stalls on rotation.
+00:02:38.806 --> 00:02:47.300
+On physical ABC-Real, SuGA rescues collapse on π0.5† and surpasses specialists on XR-1†.
 
 19
-00:02:24.732 --> 00:02:30.003
-SuGA restores multi-turn wrist unscrewing, lifting autonomous success from 0% to 50%.
+00:02:48.350 --> 00:02:57.076
+Across physical tasks on π0.5†, SuGA rescues zero-percent collapse on Pens & Caps and tops Lego ST.
 
 20
-00:02:32.317 --> 00:02:37.686
-On color Lego sorting, Vision & Language conflict makes naive MT drop bricks in the wrong bin.
+00:02:57.886 --> 00:03:05.227
+On 5B XR-1†, one consolidated SuGA policy outperforms 3× separate specialists on every task.
 
 21
-00:02:38.525 --> 00:02:43.730
-SuGA removes semantic color confusion, sorting all four bricks cleanly for 85% success.
+00:03:06.283 --> 00:03:14.669
+In closed-loop mid-air pen insertion (π0.5†), cross-task conflict disrupts alignment under naive MT.
 
 22
-00:02:45.350 --> 00:02:55.116
-Three post-training regimes prescribe minimal surgery: 0%-param forward scheduling or +0.15% LoRA.
+00:03:15.666 --> 00:03:23.223
+SuGA preserves crisp bimanual lift and wrist-camera mating inside a single multi-task policy.
 
 23
-00:02:55.296 --> 00:03:01.580
-When multiple modules clash (30.5%–58%), full SuGA shields shared layers and beats 3× real specialists.
+00:03:25.117 --> 00:03:32.362
+On bottle cap unscrewing (scarce demos), naive multi-tasking grasps the bottle but stalls on rotation.
 
 24
-00:03:02.183 --> 00:03:09.410
-Summary: Uncovering flow sign flips & masked module conflict enables minimal forward & backward surgery.
+00:03:33.858 --> 00:03:37.878
+SuGA restores coordinated multi-turn unscrewing and clean cap placement.
 
 25
-00:03:09.620 --> 00:03:17.581
-See our paper for the three-regime design law, theoretical guarantees, and full evaluations.
+00:03:40.600 --> 00:03:46.817
+On color Lego sorting, perceptual & language conflict makes naive MT drop bricks in the wrong bin.
+
+26
+00:03:47.774 --> 00:03:51.774
+SuGA eliminates semantic color confusion, sorting all four bricks cleanly.
+
+27
+00:03:53.683 --> 00:04:03.469
+Regime 1 (Motor Synergy): Forward scheduling alone unlocks cross-task transfer with zero added params.
+
+28
+00:04:04.079 --> 00:04:11.546
+Regime 2 (Strong Prior): Targeted surgery adapts only conflicted modules, leaving aligned trunks intact.
+
+29
+00:04:12.156 --> 00:04:21.008
+Regime 3 (Multi-Module Conflict): Full forward + backward SuGA shields shared layers & beats specialists.
+
+30
+00:04:22.083 --> 00:04:30.459
+Summary: Uncovering flow sign flips & masked module conflict enables minimal, regime-aware surgery.
+
+31
+00:04:31.069 --> 00:04:39.350
+Please see our paper for theoretical guarantees, component ablations, and full evaluations.

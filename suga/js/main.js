@@ -190,7 +190,7 @@
     ['π<sub>0.5</sub><sup>†</sup> · Naïve MT', { v: '91', cls: 'best' }, { v: '2', cls: 'zero' }, '54', '57', { v: '41', cls: 'best' }, '49.0'],
     ['π<sub>0.5</sub><sup>†</sup> · MT + SuGA (Ours)', '90', { v: '35', cls: 'best' }, { v: '64', cls: 'best' }, { v: '69', cls: 'best' }, '32', { v: '58.0', cls: 'best' }],
     ['ABC-DiT<sup>†</sup> · Specialists (5×)', '90', '15', '55', '75', '40', '55.0'],
-    ['ABC-DiT<sup>†</sup> · Naïve MT', '80', { v: '0', cls: 'zero' }, '50', '65', { v: '40', cls: 'best' }, '49.0'],
+    ['ABC-DiT<sup>†</sup> · Naïve MT', '80', { v: '0', cls: 'zero' }, '50', '65', { v: '40', cls: 'best' }, '47.0'],
     ['ABC-DiT<sup>†</sup> · MT + SuGA (Ours)', { v: '90', cls: 'best' }, { v: '20', cls: 'best' }, { v: '55', cls: 'best' }, { v: '70', cls: 'best' }, '38', { v: '54.6', cls: 'best' }],
     ['XR-1<sup>†</sup> · Specialists (5×)', '96', '80', '38', '80', '42', '67.2'],
     ['XR-1<sup>†</sup> · Naïve MT', '94', '70', '48', { v: '84', cls: 'best' }, { v: '46', cls: 'best' }, '68.4'],
@@ -198,12 +198,12 @@
   ], { oursRows: [2, 5, 8, 11], sepRows: [3, 6, 9] });
 
   renderTable($('#rtTbl'), ['Backbone & policy', 'Added params', 'Clean avg.', 'Randomized avg.', 'Gain vs. MT'], [
-    ['π<sub>0.5</sub> · Specialists (5×)', '5× storage', '44.8', '35.0', '−6.5'],
-    ['π<sub>0.5</sub> · Naïve MT', '0%', '51.2', '41.5', 'reference'],
-    ['π<sub>0.5</sub> · MT + SuGA (Forward only)', '0%', { v: '54.4', cls: 'best' }, { v: '51.0', cls: 'best' }, { v: '+9.5', cls: 'best' }],
-    ['XR-1 · Specialists (5×)', '5× storage', '62.8', '49.5', '−3.5'],
+    ['π<sub>0.5</sub> · Specialists (5×)', '5× storage', '44.8', '35.0', '−7.6'],
+    ['π<sub>0.5</sub> · Naïve MT', '0%', '51.2', '42.6', 'reference'],
+    ['π<sub>0.5</sub> · MT + SuGA (Forward only)', '0%', { v: '54.4', cls: 'best' }, { v: '51.0', cls: 'best' }, { v: '+8.4', cls: 'best' }],
+    ['XR-1 · Specialists (5×)', '5× storage', '62.8', '47.0', '−6.0'],
     ['XR-1 · Naïve MT', '0%', '64.0', '53.0', 'reference'],
-    ['XR-1 · MT + SuGA (Forward only)', '0%', { v: '73.2', cls: 'best' }, { v: '66.0', cls: 'best' }, { v: '+13.0', cls: 'best' }]
+    ['XR-1 · MT + SuGA (Forward only)', '0%', { v: '73.2', cls: 'best' }, { v: '65.8', cls: 'best' }, { v: '+12.8', cls: 'best' }]
   ], { oursRows: [2, 5], sepRows: [3] });
 
   /* ── 6. Copy BibTeX ── */

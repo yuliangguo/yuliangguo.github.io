@@ -109,16 +109,16 @@
       Naïve multi-task post-training of robotic foundation policies suffers severe <strong>cross-task gradient conflict</strong>—collapsing precision skills far below single-task specialists—while leaving positive cross-task transfer unrealized. By probing gradients across both <strong>flow-noise levels $t$</strong> and <strong>network modules $m$</strong>, we discover that alignment flips sign along the denoising trajectory and localizes sharply inside specific modules (even when whole-model gradients appear conflict-free).
     </p>
     <p>
-      We introduce <strong>SuGA (Surgical Gradient Alignment)</strong>, which pairs a parameter-free <strong>forward Gibbs task–flow curriculum</strong> with <strong>backward modular trunk gates</strong> and <strong>lightweight task-routed LoRA</strong> inside one consolidated policy—recovering <strong>51%–93%</strong> of the specialist gap on conflicted benchmarks, gaining up to <strong>+13.0 pts</strong> with zero added parameters under motor synergy, and <strong>surpassing $3\times$ separate specialists across all physical tasks</strong> on 5B XR-1$^\dagger$.
+      We introduce <strong>SuGA (Surgical Gradient Alignment)</strong>, which pairs a parameter-free <strong>forward Gibbs task–flow curriculum</strong> with <strong>backward modular trunk gates</strong> and <strong>lightweight task-routed LoRA</strong> inside one consolidated policy—recovering <strong>51%–95%</strong> of the specialist gap on conflicted benchmarks, gaining up to <strong>+12.8 pts</strong> with zero added parameters under motor synergy, and <strong>surpassing $3\times$ separate specialists across all physical tasks</strong> on 5B XR-1$^\dagger$.
     </p>
   </div>
 
   <figure class="fig-wide" id="video">
-    <video id="overviewVideo" controls playsinline preload="metadata" poster="assets/img/overview.jpg?v=20261201d" style="display:block;width:100%;aspect-ratio:16/9;border-radius:9px;background:#f6f8fa;border:1px solid #dfe4e8" aria-label="Narrated overview and physical robot showcase video">
-      <source src="suga_overview_video.mp4?v=20261201d" type="video/mp4">
+    <video id="overviewVideo" controls playsinline preload="metadata" poster="assets/img/overview.jpg?v=20261201g" style="display:block;width:100%;aspect-ratio:16/9;border-radius:9px;background:#f6f8fa;border:1px solid #dfe4e8" aria-label="Narrated overview and physical robot showcase video">
+      <source src="suga_overview_video.mp4?v=20261201g" type="video/mp4">
     </video>
     <p class="fig-caption">
-      <strong>Narrated overview &amp; physical bimanual showcase (3:19).</strong> Concise walkthrough of multi-task skill collapse, flow-noise sign flips &amp; globally masked module conflict, forward &amp; backward gradient surgery, closed-loop physical robot rollouts, and the three-regime post-training law.
+      <strong>Narrated overview &amp; physical bimanual showcase (4:40).</strong> Step-by-step animated walkthrough of multi-task skill collapse, flow-noise sign flips &amp; globally masked module conflict, forward &amp; backward gradient surgery, closed-loop physical robot rollouts, and the three-regime post-training law.
     </p>
   </figure>
 </section>
@@ -133,31 +133,24 @@
     <p class="analysis-kicker">1 · Motivation</p>
     <h2 class="section-heading">Can One Multi-Task Robot Policy Match Separate Specialists?</h2>
     <p class="analysis-subtitle">
-      Pooling demonstrations into one shared checkpoint is essential for scalable deployment, yet naïve uniform training breaks vulnerable precision skills.
+      Pooling demonstrations into one shared checkpoint is essential for deployment, yet uniform multi-task post-training remains blind to cross-task gradient interactions—manifesting in two distinct failure modes.
     </p>
     <div class="prose">
       <p>
-        Pretrained Vision-Language-Action (VLA) and Diffusion Transformer (DiT) policies promise a single generalist controller across manipulation skills. In practice, however, fine-tuning $T$ separate <strong>single-task specialists ($\mathrm{ST}$)</strong> multiplies checkpoint memory and serving overhead by $T\times$, whereas naïvely pooling multi-task demonstrations into one shared model (<strong>$\mathrm{MT}$</strong>) treats every task and flow timestep uniformly.
+        Pretrained Vision-Language-Action (VLA) and Diffusion Transformer (DiT) policies promise a single generalist controller across manipulation skills. Yet fine-tuning $T$ separate <strong>single-task specialists ($\mathrm{ST}$)</strong> multiplies checkpoint memory and serving overhead by $T\times$, whereas naïvely pooling multi-task demonstrations into one shared model (<strong>$\mathrm{MT}$</strong>) treats every task and flow-noise level uniformly.
       </p>
       <p>
-        Whenever target skills compete over shared perceptual or motor representations, naïve $\mathrm{MT}$ triggers <strong class="coral">severe skill collapse</strong>—dropping <em>Sweep</em> from $55\% \to 2\%$ in simulation and collapsing mid-air <em>Pen Insertion</em> and <em>Bottle-Cap Unscrewing</em> to $0\%$ on physical hardware. Even when 5B pretraining scale or domain randomization keeps aggregate $\mathrm{MT}$ near $\mathrm{ST}$, uniform pooling masks sharp per-task regressions and leaves shared motor synergy untapped.
+        This blindness manifests in <strong>two failure modes</strong>: (1) <strong class="coral">severe skill collapse</strong> when heterogeneous tasks compete over shared representations—dropping <em>Sweep</em> from $55\% \to 2\%$ on simulated $\pi_{0.5}^\dagger$ and collapsing physical <em>Pen Insertion</em> and <em>Bottle-Cap Unscrewing</em> to $0\%$ ($-45.0$ mean points); and (2) <strong>masked per-task regressions &amp; untapped synergy</strong>—even when multi-task data pooling under heavy visual randomization (RoboTwin 2.0) or a broad 5B multi-embodiment prior (XR-1) prevents aggregate collapse, uniform task–time sampling still masks sharp per-task regressions ($-18$ points on simulated <em>Place can</em>; $-10$ points on physical <em>Legos</em> and <em>Caps</em>) while leaving shared motor synergy unrealized.
       </p>
     </div>
   </div>
 
   <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig1_problem.svg?v=20261130d" alt="Multi-task post-training gap recovery and per-task success profile comparing Single-Task Specialists, Naive Multi-Task, and SuGA">
-      <div class="task-strip" aria-label="Representative ABC-Sim bimanual tasks">
-        <div class="task-item"><img src="assets/img/tasks/bottles.png" alt="Bottles task"><span>Bottles</span></div>
-        <div class="task-item"><img src="assets/img/tasks/sweep.png" alt="Sweep task"><span>Sweep</span></div>
-        <div class="task-item"><img src="assets/img/tasks/turn_mug.png" alt="Turn mug task"><span>Turn mug</span></div>
-        <div class="task-item"><img src="assets/img/tasks/plates.png" alt="Plates task"><span>Plates</span></div>
-        <div class="task-item"><img src="assets/img/tasks/hang.png" alt="Hang mug task"><span>Hang mug</span></div>
-      </div>
+      <img class="fig-svg" src="assets/figs/fig1_problem.svg?v=20261202a" alt="2x2 radar matrix comparing Single-Task Specialists, Naive Multi-Task, and SuGA across ABC-Sim pi0.5, Physical ABC-Real pi0.5, RoboTwin 2.0 Randomized XR-1, and Physical ABC-Real XR-1">
     </div>
     <p class="fig-caption">
-      <strong>The multi-task post-training dilemma.</strong> Naïve multi-task fine-tuning drops up to $45$ percentage points below specialists when tasks clash (${}^\dagger$ denotes training-time RTC). A single <span class="brand-inline">SuGA</span> checkpoint recovers $51\%\text{--}93\%$ of the gap and surpasses specialists on synergistic skills.
+      <strong>Two multi-task failure modes across simulated and physical skill profiles</strong> (${}^\dagger$RTC; Rand.: domain-randomized). <strong>Left — Failure Mode 1 ($\pi_{0.5}^\dagger$):</strong> When tasks clash, naïve $\mathrm{MT}$ collapses vulnerable skills in both simulation <strong>(a)</strong> (<em>Sweep</em>: $55\% \to 2\%$) and physical deployment <strong>(b)</strong> (<em>Pens</em> &amp; <em>Caps</em>: $\to 0\%$), where <span class="brand-inline">SuGA</span> rescues collapsed skills and tops specialists on <em>Turn mug</em> ($64\%$) and <em>Legos</em> ($85\%$). <strong>Right — Failure Mode 2 (5B XR-1):</strong> Even without aggregate collapse, uniform $\mathrm{MT}$ masks per-task regressions while leaving positive transfer untapped; <span class="brand-inline">SuGA</span> gains $+12.8$ points ($+18.8$ over $\mathrm{ST}$) with <strong>zero added parameters</strong> on RoboTwin 2.0 <strong>(c)</strong> and surpasses $3\times$ separate specialists across <strong>all</strong> physical tasks on ABC-Real <strong>(d)</strong> ($66.7\%$).
     </p>
   </figure>
 
@@ -390,7 +383,7 @@
     </div>
     <div class="qa-row">
       <span class="qa-tag ans">Answer</span>
-      <p>In cooperative regimes (RoboTwin 2.0), yes—forward sampling alone gains up to $+13.0$ pts with $0\%$ added parameters. Under sharp task conflict, however, <strong>non-negative weights $q^\star(i,b) \ge 0$ cannot cancel opposing gradient directions</strong> inside conflicted modules (such as Language L17, where schedule-integrated cosines remain $-0.20$ to $-0.37$).</p>
+      <p>In cooperative regimes (RoboTwin 2.0), yes—forward sampling alone gains up to $+12.8$ pts with $0\%$ added parameters. Under sharp task conflict, however, <strong>non-negative weights $q^\star(i,b) \ge 0$ cannot cancel opposing gradient directions</strong> inside conflicted modules (such as Language L17, where schedule-integrated cosines remain $-0.20$ to $-0.37$).</p>
     </div>
   </div>
 
@@ -483,7 +476,7 @@
       <ul>
         <li><strong>Low probe overhead:</strong> Evaluating the full $T \times T \times B \times M$ tensor every $K = 2000$ steps requires only $T + TB$ additive backward passes (not $T^2 B$), and caching $t$-independent vision/language prefix activations keeps total wall-clock overhead small.</li>
         <li><strong>Stationary validation signal:</strong> Held-out validation gradients $g_j^{\mathrm{val}}$ always sample $t$ from the fixed native density $r_0$ via quantile stratification $t_n = F_0^{-1}(u_n)$, preventing moving-target drift as $q^\star$ adapts.</li>
-        <li><strong>Default hyperparameters across all benchmarks:</strong> $B = 8$ flow bins, KL weight $\tau = 1.0$, strict no-regression $\delta_j = 0$, EMA decay $0.8$, and gate floor $\alpha_{\min} = 0.5$.</li>
+        <li><strong>Shared probe settings across benchmarks:</strong> probe interval $K = 2000$ steps across $B = 8$ quantile flow bins with strict no-regression $\delta_j = 0$ and modular gate floor $\alpha_{\min} \in [0.5, 0.75]$ (per-backbone controller $\tau$ and adapter scopes in Appendix B).</li>
       </ul>
     </div>
   </div>
@@ -510,10 +503,10 @@
 
   <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig4_1_overall_results.svg?v=20261130d" alt="Cross-backbone and cross-benchmark strict success summary across ABC-Sim, RoboTwin 2.0, and Physical ABC-Real">
+      <img class="fig-svg" src="assets/figs/fig4_1_overall_results.svg?v=20261202a" alt="Cross-backbone and cross-benchmark strict success summary across ABC-Sim, RoboTwin 2.0, and Physical ABC-Real">
     </div>
     <p class="fig-caption">
-      <strong>Cross-backbone and cross-benchmark summary (mean strict success %).</strong> <strong>(a) ABC-Sim:</strong> SuGA recovers $51\%\text{--}93\%$ of the specialist gap on conflicted backbones and beats both ST and MT on XR-1$^\dagger$ ($70.8\%$). <strong>(b) RoboTwin 2.0:</strong> forward controller alone ($0\%$ added params) boosts domain-randomized manipulation by $+9.5$ and $+13.0$ pts over MT. <strong>(c) Physical ABC-Real:</strong> $+35.0$ pts rescue on $\pi_{0.5}^{\dagger}$ and $+10.0$ pts above $3\times$ specialists on XR-1$^\dagger$.
+      <strong>Cross-backbone and cross-benchmark summary (mean strict success %).</strong> <strong>(a) ABC-Sim:</strong> SuGA recovers $51\%\text{--}95\%$ of the specialist gap on conflicted backbones and beats both ST and MT on XR-1$^\dagger$ ($70.8\%$). <strong>(b) RoboTwin 2.0:</strong> forward controller alone ($0\%$ added params) boosts domain-randomized manipulation by $+8.4$ and $+12.8$ pts over MT. <strong>(c) Physical ABC-Real:</strong> $+35.0$ pts rescue on $\pi_{0.5}^{\dagger}$ and $+10.0$ pts above $3\times$ specialists on XR-1$^\dagger$.
     </p>
   </figure>
 
@@ -627,7 +620,7 @@
         </div>
         <div class="regime-box">
           <small>Probe Diagnosis</small>
-          Tasks align synergistically across shared action modules while single-task data underfits visual variation.
+          Pairwise conflict stays low ($\le 10\%$) across all modules while single-task data underfits visual variation.
         </div>
         <div class="regime-arrow" aria-hidden="true"><svg viewBox="0 0 16 24"><line x1="8" y1="2" x2="8" y2="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="8,23 2.5,14.5 13.5,14.5" fill="currentColor"/></svg></div>
         <div class="regime-box rx">
@@ -636,8 +629,8 @@
           <b>0% added parameters</b>—joint task–flow curriculum $q^\star(i,t)$ harvests synergy and beats $5\times$ specialists.
         </div>
         <div class="regime-gain">
-          <span>+9.5 pts ($\pi_{0.5}$)</span>
-          <span>+13.0 pts (XR-1)</span>
+          <span>+8.4 pts ($\pi_{0.5}$)</span>
+          <span>+12.8 pts (XR-1)</span>
         </div>
       </div>
 
@@ -659,7 +652,7 @@
           Adapt only conflicted modules (<b>+0.15% active LoRA</b> on ABC-DiT$^\dagger$); minimal intervention when prior is aligned.
         </div>
         <div class="regime-gain">
-          <span>+5.6 pts (ABC-DiT$^\dagger$)</span>
+          <span>+7.6 pts (ABC-DiT$^\dagger$)</span>
           <span>+2.4 pts (XR-1$^\dagger$)</span>
         </div>
       </div>
@@ -713,6 +706,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261130d" defer></script>
+<script src="js/main.js?v=20261202a" defer></script>
 </body>
 </html>
