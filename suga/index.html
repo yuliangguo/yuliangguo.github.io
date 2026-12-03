@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning</title>
-<meta name="description" content="SuGA diagnoses cross-task gradient alignment across flow-noise levels and network modules, rescuing multi-task skill collapse and surpassing single-task specialists inside one lightweight consolidated policy.">
+<meta name="description" content="SuGA analyzes cross-task gradient alignment across action-denoising noise levels and network modules, rescuing collapsed precision skills and surpassing single-task specialists in one consolidated policy.">
 <meta name="author" content="Aditya Dutt, Rong Xue, Benjamin J Kolligs, Junjie Ye, Yuliang Guo">
 <meta name="theme-color" content="#0D1821">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261202d">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261203c">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261202c">
+<link rel="stylesheet" href="css/style.css?v=20261203c">
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/auto-render.min.js"></script>
 </head>
@@ -18,7 +18,7 @@
 <a class="skip" href="#tldr">Skip to content</a>
 
 <header class="nav" id="nav">
-  <a class="mark" href="#top" aria-label="SuGA, back to top"><span class="mark-bar" aria-hidden="true"></span><span>SuGA</span></a>
+  <a class="mark" href="#top" aria-label="SuGA, back to top"><svg class="mark-cube" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 6 60 60"><g stroke="#0D1821" stroke-width="1.6" stroke-linejoin="round"><polygon points="30.00,25.00 41.26,31.50 30.00,38.00 18.74,31.50" fill="#9CC5E0"/><polygon points="18.74,31.50 30.00,38.00 30.00,51.00 18.74,44.50" fill="#4F83A6"/><polygon points="41.26,31.50 30.00,38.00 30.00,51.00 41.26,44.50" fill="#244B63"/><polygon points="30.00,12.00 41.26,18.50 30.00,25.00 18.74,18.50" fill="#9CC5E0"/><polygon points="18.74,18.50 30.00,25.00 30.00,38.00 18.74,31.50" fill="#4F83A6"/><polygon points="41.26,18.50 30.00,25.00 30.00,38.00 41.26,31.50" fill="#244B63"/><polygon points="18.74,31.50 30.00,38.00 18.74,44.50 7.48,38.00" fill="#9CC5E0"/><polygon points="7.48,38.00 18.74,44.50 18.74,57.50 7.48,51.00" fill="#4F83A6"/><polygon points="30.00,38.00 18.74,44.50 18.74,57.50 30.00,51.00" fill="#244B63"/><polygon points="41.26,31.50 52.52,38.00 41.26,44.50 30.00,38.00" fill="#9CC5E0"/><polygon points="30.00,38.00 41.26,44.50 41.26,57.50 30.00,51.00" fill="#4F83A6"/><polygon points="52.52,38.00 41.26,44.50 41.26,57.50 52.52,51.00" fill="#244B63"/><polygon points="18.74,18.50 30.00,25.00 18.74,31.50 7.48,25.00" fill="#9CC5E0"/><polygon points="7.48,25.00 18.74,31.50 18.74,44.50 7.48,38.00" fill="#4F83A6"/><polygon points="30.00,25.00 18.74,31.50 18.74,44.50 30.00,38.00" fill="#244B63"/><polygon points="41.26,8.00 52.52,14.50 41.26,21.00 30.00,14.50" fill="#F0B9B2"/><polygon points="30.00,14.50 41.26,21.00 41.26,34.00 30.00,27.50" fill="#CC6A60"/><polygon points="52.52,14.50 41.26,21.00 41.26,34.00 52.52,27.50" fill="#A8423B"/><polygon points="30.00,38.00 41.26,44.50 30.00,51.00 18.74,44.50" fill="#9CC5E0"/><polygon points="18.74,44.50 30.00,51.00 30.00,64.00 18.74,57.50" fill="#4F83A6"/><polygon points="41.26,44.50 30.00,51.00 30.00,64.00 41.26,57.50" fill="#244B63"/><polygon points="30.00,25.00 41.26,31.50 30.00,38.00 18.74,31.50" fill="#9CC5E0"/><polygon points="18.74,31.50 30.00,38.00 30.00,51.00 18.74,44.50" fill="#4F83A6"/><polygon points="41.26,31.50 30.00,38.00 30.00,51.00 41.26,44.50" fill="#244B63"/></g></svg><span>SuGA</span></a>
   <nav aria-label="Links">
     <a href="#tldr">TL;DR</a>
     <a href="#problem">1 · Problem</a>
@@ -43,12 +43,12 @@
   <div class="hero-shade"></div>
   <div class="hero-copy wrap">
     <div class="hero-venue">arXiv 2026 &nbsp;&middot;&nbsp; Multi-Task Robot Learning</div>
-    <h1>SuGA</h1>
+    <h1><svg class="hero-cube" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 6 60 60"><g stroke="#0D1821" stroke-width="1.6" stroke-linejoin="round"><polygon points="30.00,25.00 41.26,31.50 30.00,38.00 18.74,31.50" fill="#9CC5E0"/><polygon points="18.74,31.50 30.00,38.00 30.00,51.00 18.74,44.50" fill="#4F83A6"/><polygon points="41.26,31.50 30.00,38.00 30.00,51.00 41.26,44.50" fill="#244B63"/><polygon points="30.00,12.00 41.26,18.50 30.00,25.00 18.74,18.50" fill="#9CC5E0"/><polygon points="18.74,18.50 30.00,25.00 30.00,38.00 18.74,31.50" fill="#4F83A6"/><polygon points="41.26,18.50 30.00,25.00 30.00,38.00 41.26,31.50" fill="#244B63"/><polygon points="18.74,31.50 30.00,38.00 18.74,44.50 7.48,38.00" fill="#9CC5E0"/><polygon points="7.48,38.00 18.74,44.50 18.74,57.50 7.48,51.00" fill="#4F83A6"/><polygon points="30.00,38.00 18.74,44.50 18.74,57.50 30.00,51.00" fill="#244B63"/><polygon points="41.26,31.50 52.52,38.00 41.26,44.50 30.00,38.00" fill="#9CC5E0"/><polygon points="30.00,38.00 41.26,44.50 41.26,57.50 30.00,51.00" fill="#4F83A6"/><polygon points="52.52,38.00 41.26,44.50 41.26,57.50 52.52,51.00" fill="#244B63"/><polygon points="18.74,18.50 30.00,25.00 18.74,31.50 7.48,25.00" fill="#9CC5E0"/><polygon points="7.48,25.00 18.74,31.50 18.74,44.50 7.48,38.00" fill="#4F83A6"/><polygon points="30.00,25.00 18.74,31.50 18.74,44.50 30.00,38.00" fill="#244B63"/><polygon points="41.26,8.00 52.52,14.50 41.26,21.00 30.00,14.50" fill="#F0B9B2"/><polygon points="30.00,14.50 41.26,21.00 41.26,34.00 30.00,27.50" fill="#CC6A60"/><polygon points="52.52,14.50 41.26,21.00 41.26,34.00 52.52,27.50" fill="#A8423B"/><polygon points="30.00,38.00 41.26,44.50 30.00,51.00 18.74,44.50" fill="#9CC5E0"/><polygon points="18.74,44.50 30.00,51.00 30.00,64.00 18.74,57.50" fill="#4F83A6"/><polygon points="41.26,44.50 30.00,51.00 30.00,64.00 41.26,57.50" fill="#244B63"/><polygon points="30.00,25.00 41.26,31.50 30.00,38.00 18.74,31.50" fill="#9CC5E0"/><polygon points="18.74,31.50 30.00,38.00 30.00,51.00 18.74,44.50" fill="#4F83A6"/><polygon points="41.26,31.50 30.00,38.00 30.00,51.00 41.26,44.50" fill="#244B63"/></g></svg><span>SuGA</span></h1>
     <p class="hero-title">Surgical Gradient Alignment for Multi-Task Robot Learning</p>
     <div class="hero-authors">
-      <span>Aditya Dutt<sup>1</sup></span>
-      <span>Rong Xue<sup>1</sup></span>
-      <span>Benjamin J Kolligs<sup>1</sup></span>
+      <a href="https://adityadutt09.github.io/" target="_blank" rel="noopener">Aditya Dutt<sup>1</sup></a>
+      <a href="https://rongxuezoe.github.io/" target="_blank" rel="noopener">Rong Xue<sup>1</sup></a>
+      <a href="https://personal-site-abc.pages.dev/" target="_blank" rel="noopener">Benjamin J Kolligs<sup>1</sup></a>
       <a href="https://junjieye.com/" target="_blank" rel="noopener">Junjie Ye<sup>1,2</sup></a>
       <a href="https://yuliangguo.github.io/">Yuliang Guo<sup>1,&dagger;</sup></a>
     </div>
@@ -89,10 +89,16 @@
     <a href="#tldr">TL;DR</a>
     <a href="#video">Overview video</a>
     <a href="#problem">1 · Problem</a>
-    <a href="#measure">2 · How to measure</a>
-    <a href="#method">3 · Our method</a>
+    <a href="#measure">2 · Measurement</a>
+    <a class="sub" href="#meas-pair">2.1 · Task pairs</a>
+    <a class="sub" href="#meas-flow">2.2 · Flow noise</a>
+    <a class="sub" href="#meas-module">2.3 · Modules</a>
+    <a href="#method">3 · Method</a>
+    <a class="sub" href="#forward">3.1 · Forward surgery</a>
+    <a class="sub" href="#backward">3.2 · Backward surgery</a>
+    <a class="sub" href="#loop">3.3 · Closed loop</a>
     <a href="#results">4 · Results</a>
-    <a href="#physical">4.2 · Physical robot</a>
+    <a class="sub" href="#physical">4.2 · Physical robot</a>
     <a href="#recipe">5 · Recipe</a>
     <a href="#bibtex">BibTeX</a>
     <a href="suga_arxiv.pdf" target="_blank" rel="noopener">Paper PDF ↗</a>
@@ -106,10 +112,10 @@
   <div class="tldr-card" id="tldr" aria-label="Paper summary">
     <h2 class="tldr-heading">TL;DR</h2>
     <p>
-      Naïve multi-task post-training of robotic foundation policies suffers severe <strong>cross-task gradient conflict</strong>—collapsing precision skills far below single-task specialists—while leaving positive cross-task transfer unrealized. By probing gradients across both <strong>flow-noise levels $t$</strong> and <strong>network modules $m$</strong>, we discover that alignment flips sign along the denoising trajectory and localizes sharply inside specific modules (even when whole-model gradients appear conflict-free).
+      Pooling demonstrations to post-train one multi-task robot policy often collapses precision skills and leaves positive transfer unrealized. Probing cross-task gradients shows why: transfer <strong>flips sign across action-denoising noise levels $t$</strong> and <strong>clashes locally inside specific modules $m$</strong>, even when whole-model gradients appear conflict-free.
     </p>
     <p>
-      We introduce <strong>SuGA (Surgical Gradient Alignment)</strong>, which pairs a parameter-free <strong>forward Gibbs task–flow curriculum</strong> with <strong>backward modular trunk gates</strong> and <strong>lightweight task-routed LoRA</strong> inside one consolidated policy—recovering <strong>51%–95%</strong> of the specialist gap on conflicted benchmarks, gaining up to <strong>+12.8 pts</strong> with zero added parameters under motor synergy, and <strong>surpassing $3\times$ separate specialists across all physical tasks</strong> on 5B XR-1$^\dagger$.
+      <strong>SuGA (Surgical Gradient Alignment)</strong> schedules <strong>joint task–noise sampling</strong> forward and applies <strong>module-wise gradient gating with task-routed LoRA</strong> backward, with zero inference overhead. Across $\pi_{0.5}$, ABC-DiT, and 5B XR-1, SuGA closes <strong>51%–95%</strong> of the simulation specialist gap, gains up to <strong>+12.8 points</strong> with zero added parameters, and raises physical success from <strong>20.0% to 55.0%</strong> on $\pi_{0.5}^\dagger$ and <strong>55.0% to 66.7%</strong> on XR-1$^\dagger$, where it surpasses single-task specialists on every task.
     </p>
   </div>
 
@@ -118,7 +124,7 @@
       <source src="suga_overview_video.mp4?v=20261201g" type="video/mp4">
     </video>
     <p class="fig-caption">
-      <strong>Narrated overview &amp; physical bimanual showcase (4:40).</strong> Step-by-step animated walkthrough of multi-task skill collapse, flow-noise sign flips &amp; globally masked module conflict, forward &amp; backward gradient surgery, closed-loop physical robot rollouts, and the three-regime post-training law.
+      <strong>Narrated overview and physical bimanual showcase (4:40).</strong> Animated walkthrough of multi-task skill collapse, denoising sign flips and globally masked module conflicts, forward and backward gradient surgery, closed-loop physical robot rollouts, and the three post-training regimes.
     </p>
   </figure>
 </section>
@@ -133,35 +139,62 @@
     <p class="analysis-kicker">1 · Motivation</p>
     <h2 class="section-heading">Can One Multi-Task Robot Policy Match Separate Specialists?</h2>
     <p class="analysis-subtitle">
-      Pooling demonstrations into one shared checkpoint is essential for deployment, yet uniform multi-task post-training remains blind to cross-task gradient interactions—manifesting in two distinct failure modes.
+      Consolidating target skills into one shared policy is essential for deployment, yet standard multi-task fine-tuning treats pooled tasks uniformly without accounting for how their updates interact.
     </p>
     <div class="prose">
       <p>
-        Pretrained Vision-Language-Action (VLA) and Diffusion Transformer (DiT) policies promise a single generalist controller across manipulation skills. Yet fine-tuning $T$ separate <strong>single-task specialists ($\mathrm{ST}$)</strong> multiplies checkpoint memory and serving overhead by $T\times$, whereas naïvely pooling multi-task demonstrations into one shared model (<strong>$\mathrm{MT}$</strong>) treats every task and flow-noise level uniformly.
+        Pretrained Vision-Language-Action (VLA) and Diffusion Transformer (DiT) policies provide strong generalist initializations across manipulation skills. Yet maintaining $T$ separate <strong>single-task specialists ($\mathrm{ST}$)</strong> multiplies checkpoint memory and switching overhead by $T\times$, whereas simply pooling demonstrations into one shared model (<strong>$\mathrm{MT}$</strong>) samples every task and noise level uniformly.
       </p>
       <p>
-        This blindness manifests in <strong>two failure modes</strong>: (1) <strong class="coral">severe skill collapse</strong> when heterogeneous tasks compete over shared representations—dropping <em>Sweep</em> from $55\% \to 2\%$ on simulated $\pi_{0.5}^\dagger$ and collapsing physical <em>Pen Insertion</em> and <em>Bottle-Cap Unscrewing</em> to $0\%$ ($-45.0$ mean points); and (2) <strong>masked per-task regressions &amp; untapped synergy</strong>—even when multi-task data pooling under heavy visual randomization (RoboTwin 2.0) or a broad 5B multi-embodiment prior (XR-1) prevents aggregate collapse, uniform task–time sampling still masks sharp per-task regressions ($-18$ points on simulated <em>Place can</em>; $-10$ points on physical <em>Legos</em> and <em>Caps</em>) while leaving shared motor synergy unrealized.
+        Uniform post-training fails in <strong>two ways</strong>. First, when heterogeneous tasks compete over shared representations, it triggers <strong class="coral">severe skill collapse</strong>: mean success drops by up to $19$ points in ABC-Sim (collapsing <em>Sweep</em> from $55\% \to 2\%$ on $\pi_{0.5}^\dagger$) and by $45$ points on physical ABC-Real hardware (collapsing <em>Pens</em> and <em>Caps</em> to $0\%$). Second, even when multi-task data pooling under heavy visual randomization (RoboTwin 2.0) or a broad 5B multi-embodiment prior (XR-1) prevents aggregate collapse, uniform sampling still causes <strong>sharp per-task regressions and unrealized transfer</strong> (dropping simulated <em>Place can</em> by $27$ points on $\pi_{0.5}$ and $18$ points on XR-1, and physical <em>Lego</em> and <em>Caps</em> by $10$ points each).
       </p>
     </div>
   </div>
 
   <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig1_problem.svg?v=20261202d" alt="2x2 comparison of Single-Task Specialists, Naive Multi-Task, and SuGA across ABC-Sim pi0.5, Physical ABC-Real pi0.5, RoboTwin 2.0 Randomized XR-1, and Physical ABC-Real XR-1">
+      <div class="legend">
+        <span><i class="k st"></i>Single-task specialists (ST, one model per task)</span>
+        <span><i class="k mt"></i>Naive multi-task (MT, one model)</span>
+        <span><i class="k su"></i>MT + SuGA (ours, one model)</span>
+      </div>
+      <div class="viz-grid quad">
+        <div class="viz-panel">
+          <p class="viz-title"><b>(a)</b>Simulation, ABC-Sim ($\pi_{0.5}^\dagger$)</p>
+          <p class="viz-sub">Mean success: ST 62.8%, MT 49.0%, SuGA 58.0% (+9.0 over MT)</p>
+          <div class="chart" id="vRadarSim"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(b)</b>Physical robot, ABC-Real ($\pi_{0.5}^\dagger$)</p>
+          <p class="viz-sub">Mean success: ST 65.0%, MT 20.0%, SuGA 55.0% (+35.0 over MT)</p>
+          <div class="chart" id="vBarsRealPi"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(c)</b>Simulation, RoboTwin 2.0 Rand. (XR-1)</p>
+          <p class="viz-sub">Mean success: ST 47.0%, MT 53.0%, SuGA 65.8% (+12.8, no added parameters)</p>
+          <div class="chart" id="vRadarRT"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(d)</b>Physical robot, ABC-Real (XR-1$^\dagger$)</p>
+          <p class="viz-sub">Mean success: ST 56.7%, MT 55.0%, SuGA 66.7% (+11.7 over MT, +10.0 over ST)</p>
+          <div class="chart" id="vBarsRealXr"></div>
+        </div>
+      </div>
+      <noscript><img class="fig-svg" src="assets/figs/fig1_problem.svg?v=20261202d" alt="2x2 comparison of Single-Task Specialists, Naive Multi-Task, and SuGA across ABC-Sim pi0.5, Physical ABC-Real pi0.5, RoboTwin 2.0 Randomized XR-1, and Physical ABC-Real XR-1"></noscript>
     </div>
     <p class="fig-caption">
-      <strong>Two multi-task failure modes across simulated and physical skill profiles</strong> (${}^\dagger$RTC; Rand.: domain-randomized). <strong>Left — Failure Mode 1 ($\pi_{0.5}^\dagger$):</strong> When tasks clash, naïve $\mathrm{MT}$ collapses vulnerable skills in both simulation <strong>(a)</strong> (<em>Sweep</em>: $55\% \to 2\%$) and physical deployment <strong>(b)</strong> (<em>Pens</em> &amp; <em>Caps</em>: $\to 0\%$), where <span class="brand-inline">SuGA</span> rescues collapsed skills and tops specialists on <em>Turn mug</em> ($64\%$) and <em>Legos</em> ($85\%$). <strong>Right — Failure Mode 2 (5B XR-1):</strong> Even without aggregate collapse, uniform $\mathrm{MT}$ masks per-task regressions while leaving positive transfer untapped; <span class="brand-inline">SuGA</span> gains $+12.8$ points ($+18.8$ over $\mathrm{ST}$) with <strong>zero added parameters</strong> on RoboTwin 2.0 <strong>(c)</strong> and surpasses $3\times$ separate specialists across <strong>all</strong> physical tasks on ABC-Real <strong>(d)</strong> ($66.7\%$).
+      <strong>Two multi-task failure modes across simulated and physical skill profiles</strong> (${}^\dagger$RTC; Rand.: domain-randomized). <strong>Left (Failure Mode 1, $\pi_{0.5}^\dagger$):</strong> When tasks clash, naive $\mathrm{MT}$ collapses vulnerable skills in both simulation <strong>(a)</strong> (<em>Sweep</em>: $55\% \to 2\%$) and physical deployment <strong>(b)</strong> (<em>Pens</em> and <em>Caps</em>: $\to 0\%$), whereas <span class="brand-inline">SuGA</span> rescues collapsed skills and surpasses specialists on <em>Turn mug</em> ($64\%$) and <em>Lego</em> ($85\%$). <strong>Right (Failure Mode 2, 5B XR-1):</strong> Even without aggregate collapse, uniform $\mathrm{MT}$ causes per-task regressions and leaves positive transfer unrealized. <span class="brand-inline">SuGA</span> gains $+12.8$ points ($+18.8$ over $\mathrm{ST}$) with <strong>zero added parameters</strong> on RoboTwin 2.0 <strong>(c)</strong> and surpasses $3\times$ separate specialists across <strong>all</strong> physical tasks on ABC-Real <strong>(d)</strong> ($66.7\%$).
     </p>
   </figure>
 
   <div class="qa-box">
     <div class="qa-row">
       <span class="qa-tag">Question</span>
-      <p><em>Why does pooling multi-task demonstrations break certain skills while helping others—and how can we measure cross-task help versus harm during training?</em></p>
+      <p><em>Why does pooling demonstrations collapse certain skills while helping others, and how can we measure cross-task help versus harm during training?</em></p>
     </div>
     <div class="qa-row">
       <span class="qa-tag ans">Answer</span>
-      <p>We construct an online probe that measures how a training step on task $i$ changes held-out validation loss on task $j$—extending step by step across <strong>task pairs</strong>, <strong>flow-noise levels</strong>, and <strong>network modules</strong>.</p>
+      <p>We evaluate how a candidate training step on task $i$ changes held-out validation loss on task $j$, resolving alignment across <strong>task pairs</strong>, <strong>flow-noise levels</strong>, and <strong>network modules</strong>.</p>
     </div>
   </div>
 </section>
@@ -195,29 +228,41 @@
           $$\Delta \mathcal{L}_{\mathrm{val}}^{(j)} \approx -\eta\,\big(g^{\mathrm{val}}_j\big)^{\!\top} g^{\mathrm{tr}}_i = -\eta\,\lVert g^{\mathrm{val}}_j\rVert_2 \, A_{j,i}, \qquad A_{j,i} = \frac{\big(g^{\mathrm{val}}_j\big)^{\!\top} g^{\mathrm{tr}}_i}{\lVert g^{\mathrm{val}}_j\rVert_2 + \varepsilon}.$$
         </div>
         <p>
-          Normalizing by $\lVert g^{\mathrm{val}}_j\rVert_2$ places alignment scores on a comparable scale across target tasks while preserving the step magnitude of $g^{\mathrm{tr}}_i$. Positive alignment (<strong>$A_{j,i} > 0$, synergy</strong>) predicts that training on task $i$ <em>lowers</em> validation loss on task $j$; negative alignment (<strong class="coral">$A_{j,i} &lt; 0$, conflict</strong>) diagnoses destructive interference.
+          Normalizing by $\lVert g^{\mathrm{val}}_j\rVert_2$ places alignment scores on a comparable scale across target tasks while preserving the step magnitude of $g^{\mathrm{tr}}_i$. Positive alignment (<strong>$A_{j,i} > 0$, synergy</strong>) predicts that training on task $i$ <em>lowers</em> validation loss on task $j$. Negative alignment (<strong class="coral">$A_{j,i} &lt; 0$, conflict</strong>) indicates destructive interference.
         </p>
       </div>
     </div>
   </div>
 
-  <figure class="fig-med">
+  <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig2_1_pairwise_ga.svg?v=20261202d" alt="First-order pairwise gradient alignment geometry and 5 by 5 pairwise task matrix on ABC-Sim">
+      <div class="viz-grid duo">
+        <div class="viz-panel">
+          <p class="viz-title"><b>(a)</b>First-order transfer geometry</p>
+          <p class="viz-sub">Acute angle: task $j$'s validation loss falls. Obtuse: it rises.</p>
+          <div class="chart" id="vGeom"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(b)</b>Pairwise task matrix $A_{j,i}$ (ABC-Sim)</p>
+          <p class="viz-sub">Blue cells cooperate, coral cells conflict.</p>
+          <div class="chart" id="vPair"></div>
+        </div>
+      </div>
+      <noscript><img class="fig-svg" src="assets/figs/fig2_1_pairwise_ga.svg?v=20261202d" alt="First-order pairwise gradient alignment geometry and 5 by 5 pairwise task matrix on ABC-Sim"></noscript>
     </div>
     <p class="fig-caption">
-      <strong>Step 2.1: Pairwise $(i \to j)$ alignment.</strong> Directional agreement between $g^{\mathrm{tr}}_i$ and $g^{\mathrm{val}}_j$ governs first-order validation transfer, revealing cooperative pairs (blue) alongside conflicting pairs (coral) across ABC-Sim tasks.
+      <strong>Step 2.1: Pairwise $(i \to j)$ alignment.</strong> Directional agreement between $g^{\mathrm{tr}}_i$ and $g^{\mathrm{val}}_j$ governs first-order validation transfer and separates cooperative pairs (blue) from conflicting pairs (coral) across ABC-Sim tasks.
     </p>
   </figure>
 
   <div class="qa-box">
     <div class="qa-row">
       <span class="qa-tag">Question</span>
-      <p><em>In diffusion and flow-matching robot policies, is alignment between two skills $(i, j)$ static—or does it change along the denoising trajectory $t \in [0, 1]$?</em></p>
+      <p><em>In diffusion and flow-matching robot policies, is alignment between two skills $(i, j)$ static, or does it change along the denoising trajectory $t \in [0, 1]$?</em></p>
     </div>
     <div class="qa-row">
       <span class="qa-tag ans">Answer</span>
-      <p>It changes dramatically—and <strong>flips sign</strong>—across flow noise: skills that clash during fine contact ($t \to 0$) become strong synergistic donors during coarse reach ($t \to 1$).</p>
+      <p>Alignment shifts and <strong>flips sign</strong> across flow noise: skills that clash during fine contact ($t \to 0$) act as strong positive donors during coarse reach ($t \to 1$).</p>
     </div>
   </div>
 
@@ -244,12 +289,24 @@
     </div>
   </div>
 
-  <figure class="fig-med">
+  <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig2_2_flow_span.svg?v=20261202d" alt="Cross-task gradient alignment trajectories flipping sign across 8 flow-noise bins">
+      <div class="viz-grid duo wide-left">
+        <div class="viz-panel">
+          <p class="viz-title"><b>(a)</b>Alignment flips sign along flow noise $t$</p>
+          <p class="viz-sub">Net alignment $\sum_j A_{j,i,b}$ of each source task, by flow-noise bin.</p>
+          <div class="chart" id="vFlowLines"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(b)</b>Hang mug transfer at $b_1$ vs. $b_7$</p>
+          <p class="viz-sub"><i class="k lo"></i>Low noise $b_1$ (sum $-0.13$) <i class="k hi"></i>High noise $b_7$ (sum $+1.78$)</p>
+          <div class="chart" id="vFlowBars"></div>
+        </div>
+      </div>
+      <noscript><img class="fig-svg" src="assets/figs/fig2_2_flow_span.svg?v=20261202d" alt="Cross-task gradient alignment trajectories flipping sign across 8 flow-noise bins"></noscript>
     </div>
     <p class="fig-caption">
-      <strong>Step 2.2: Flow-noise dependence.</strong> Task-level reweighting alone is too coarse: <em>Hang mug</em> and <em>Turn mug</em> conflict at low noise ($b_1\text{--}b_2$), yet surge into strong cross-task synergy at high noise ($b_6\text{--}b_8$).
+      <strong>Step 2.2: Flow-noise dependence.</strong> Task-level reweighting alone is too coarse: <em>Hang mug</em> and <em>Turn mug</em> conflict at low noise ($b_1\text{--}b_2$), yet provide strong positive transfer at high noise ($b_6\text{--}b_8$).
     </p>
   </figure>
 
@@ -260,7 +317,7 @@
     </div>
     <div class="qa-row">
       <span class="qa-tag ans">Answer</span>
-      <p><strong>No.</strong> Concatenating gradients across Vision, Language, and Action Expert layers lets positive alignment in shared motor trunks mask severe localized conflict inside another module.</p>
+      <p><strong>No.</strong> Concatenating gradients across vision, language, and action modules lets larger cooperative trunks dominate the inner product and mask severe localized conflict inside individual modules.</p>
     </div>
   </div>
 
@@ -275,7 +332,7 @@
 
       <div class="prose">
         <p>
-          Partitioning shared policy parameters into functional modules $\theta = \{\theta_m\}_{m \in \mathcal{M}}$—such as $\mathcal{M} = \{\text{Vision}, \text{Language}, \text{Flow expert}, \text{Heads}\}$—decomposes the global inner product additively:
+          Partitioning shared policy parameters into functional modules $\theta = \{\theta_m\}_{m \in \mathcal{M}}$ (for example, $\mathcal{M} = \{\text{Vision}, \text{Language}, \text{Flow expert}, \text{Heads}\}$) decomposes the global inner product additively:
         </p>
         <div class="method-equation">
           $$\big(g^{\mathrm{val}}_j\big)^{\!\top} g^{\mathrm{tr}}_{i,b} = \sum_{m \in \mathcal{M}} \big(g^{\mathrm{val},m}_j\big)^{\!\top} g^{\mathrm{tr},m}_{i,b}, \qquad A^{(m)}_{j,i,b} = \frac{\big(g^{\mathrm{val},m}_j\big)^{\!\top} g^{\mathrm{tr},m}_{i,b}}{\lVert g^{\mathrm{val},m}_j\rVert_2 + \varepsilon}.$$
@@ -296,17 +353,18 @@
   <!-- Contraction 1: 4-D Tensor -> Validation Gain G(i, b) -->
   <figure class="fig-wide" id="fig4DGain">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig2_3a_tensor_to_gain.svg?v=20261202d" alt="Contraction 1: 4-D Alignment Tensor contracting over modules and target tasks into 2-D Task-Flow Validation Gain matrix G(i, b)">
+      <div class="chart-scroll"><div class="chart" id="vTensorGain"></div></div>
+      <noscript><img class="fig-svg" src="assets/figs/fig2_3a_tensor_to_gain.svg?v=20261202d" alt="Contraction 1: 4-D Alignment Tensor contracting over modules and target tasks into 2-D Task-Flow Validation Gain matrix G(i, b)"></noscript>
     </div>
     <p class="fig-caption">
-      <strong>4-D Tensor $\to$ Validation Gain $G(i, b) = \sum_{j,\,m} w_{j,m}\,\bar{A}^{(m)}_{j,i,b} = \sum_j w_j \bar{A}_{j,i,b}$.</strong> Contracting target tasks $j$ and shared modules $m$ maps each $(\text{task } i, \text{flow bin } b)$ cell to its net validation gain across all tasks, highlighting strong donor synergy in $b_6\text{--}b_8$.
+      <strong>4-D Tensor $\to$ Validation Gain $G(i, b) = \sum_{j,\,m} w_{j,m}\,\bar{A}^{(m)}_{j,i,b} = \sum_j w_j \bar{A}_{j,i,b}$.</strong> Contracting target tasks $j$ and shared modules $m$ maps each $(\text{task } i, \text{flow bin } b)$ cell to its net validation gain across all tasks and reveals strong donor transfer in $b_6\text{--}b_8$.
     </p>
   </figure>
 
   <div class="col">
     <div class="prose" style="margin-top:6px">
       <p>
-        Second, slicing by module $m$ while summarizing cross-task pairs $(i \neq j, b)$ exposes <strong>module-wise conflict</strong>—and shows directly how global parameter concatenation masks localized interference:
+        Second, slicing by module $m$ while summarizing cross-task pairs $(i \neq j, b)$ exposes <strong>module-wise conflict</strong> and shows directly how global parameter concatenation masks localized interference:
       </p>
     </div>
   </div>
@@ -314,10 +372,11 @@
   <!-- Contraction 2: 4-D Tensor -> Module-Wise Conflict -->
   <figure class="fig-wide" id="fig4DConflict">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig2_3b_tensor_to_conflict.svg?v=20261202d" alt="Contraction 2: 4-D Alignment Tensor sliced per module to reveal localized Language conflict versus 0.0% global masking">
+      <div class="chart-scroll"><div class="chart" id="vTensorConflict"></div></div>
+      <noscript><img class="fig-svg" src="assets/figs/fig2_3b_tensor_to_conflict.svg?v=20261202d" alt="Contraction 2: 4-D Alignment Tensor sliced per module to reveal localized Language conflict versus 0.0% global masking"></noscript>
     </div>
     <p class="fig-caption">
-      <strong>4-D Tensor $\to$ Module-Wise Conflict.</strong> On $\pi_{0.5}$ (ABC-Sim), <em>Language</em> exhibits <strong>$30.5\%$ conflict</strong> while Vision, Flow expert, and Heads remain cooperative ($\le 1.0\%$)—yet concatenating all shared parameters masks conflict to <strong>$0.0\%$</strong>. On physical hardware, localized module conflict reaches $36.8\%\text{--}58.0\%$.
+      <strong>4-D Tensor $\to$ Module-Wise Conflict.</strong> On $\pi_{0.5}$ (ABC-Sim), <em>Language</em> exhibits <strong>$30.5\%$ conflict</strong> while Vision, Flow expert, and Heads remain cooperative ($\le 1.0\%$), yet concatenating all shared parameters masks conflict to <strong>$0.0\%$</strong>. On physical hardware, localized module conflict reaches $37\%\text{--}58\%$.
     </p>
   </figure>
 
@@ -357,10 +416,10 @@
 
     <div class="method-prose">
       <p>
-        Under any joint distribution $q(i,b) \in \Delta^{TB}$ over task–flow cells, the expected first-order alignment gain on task $j$ is $G_j(q) = \sum_{i,b} q(i,b)\,\bar{A}_{j,i,b}$. Rather than reweighting tasks or noise levels independently, we maximize total validation gain within a KL trust region of baseline $q_0(i,b) = p_0(i)r_0(b)$ subject to <strong>no predicted regression</strong> on any individual task:
+        Under any joint distribution $q(i,b) \in \Delta^{TB}$ over task–flow cells, the expected first-order alignment gain on task $j$ is $G_j(q) = \sum_{i,b} q(i,b)\,\bar{A}_{j,i,b}$. Instead of reweighting tasks or noise levels independently, we maximize total validation gain within a KL trust region of baseline $q_0(i,b) = p_0(i)r_0(b)$ subject to <strong>no predicted regression</strong> on any individual task:
       </p>
       <div class="method-equation emphasized compact">
-        $$q^\star = \underset{q \in \Delta^{TB}}{\operatorname{arg\,max}} \sum_{j=1}^{T} w_j G_j(q) - \tau\,\mathrm{KL}(q \Vert q_0) \quad \text{subject to} \quad G_j(q) \ge G_j(q_0) - \delta_j,\;\; j = 1,\dots,T.$$
+        $$q^\star = \underset{q \in \Delta^{TB}}{\operatorname{arg\,max}} \sum_{j=1}^{T} w_j G_j(q) - \tau\,D_{\mathrm{KL}}(q \Vert q_0) \quad \text{subject to} \quad G_j(q) \ge G_j(q_0) - \delta_j,\;\; j = 1,\dots,T.$$
       </div>
       <p>
         By Lagrangian duality, $q^\star$ admits an exact closed-form <strong>Gibbs tilt</strong> over $T$ non-negative multipliers $\mu^\star \ge 0$ (solved in milliseconds), which factorizes cleanly into adapted task weights $p^\star(i)$ and task-conditional flow schedules $\pi^\star(b \mid i)$:
@@ -371,7 +430,35 @@
     </div>
 
     <div class="fig-card soft">
-      <img class="fig-svg" src="assets/figs/fig3_1_forward_suga.svg?v=20261202d" alt="Forward Surgery: compact context thumbnail of G(i, b) driving adapted task marginal p*(i) and conditional flow schedule pi*(t | i)">
+      <div id="vForward">
+        <div class="seg" role="group" aria-label="Sampling distribution shown">
+          <button type="button" data-s="0" class="on" aria-pressed="true">Uniform sampling</button>
+          <button type="button" data-s="1" aria-pressed="false">SuGA curriculum</button>
+        </div>
+        <div class="viz-grid fwd">
+          <div class="viz-panel">
+            <p class="viz-title">From Sec. 2.3</p>
+            <div class="chart" id="vFwdGain"></div>
+          </div>
+          <div class="viz-panel">
+            <p class="viz-title"><b>(a)</b>Task marginal $p^\star(i)$</p>
+            <div class="chart" id="vFwdTask"></div>
+          </div>
+          <div class="viz-panel">
+            <p class="viz-title"><b>(b)</b>Flow schedule $\pi^\star(t \mid i)$</p>
+            <div class="chart" id="vFwdSched"></div>
+            <div class="legend small">
+              <span><i class="k dot"></i>Baseline $r_0(t)$</span>
+              <span><i class="k" style="background:#244B63"></i>Hang mug (donor)</span>
+              <span><i class="k" style="background:#3A8A6E"></i>Turn mug (donor)</span>
+              <span><i class="k" style="background:#8FB2CF"></i>Bottles</span>
+              <span><i class="k" style="background:#DE958E"></i>Sweep</span>
+              <span><i class="k" style="background:#969DA6"></i>Plates</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <noscript><img class="fig-svg" src="assets/figs/fig3_1_forward_suga.svg?v=20261202d" alt="Forward Surgery: compact context thumbnail of G(i, b) driving adapted task marginal p*(i) and conditional flow schedule pi*(t | i)"></noscript>
     </div>
   </div>
 
@@ -383,7 +470,7 @@
     </div>
     <div class="qa-row">
       <span class="qa-tag ans">Answer</span>
-      <p>In cooperative regimes (RoboTwin 2.0), yes—forward sampling alone gains up to $+12.8$ pts with $0\%$ added parameters. Under sharp task conflict, however, <strong>non-negative weights $q^\star(i,b) \ge 0$ cannot cancel opposing gradient directions</strong> inside conflicted modules (such as <em>Language</em>, where schedule-integrated cosines remain $-0.20$ to $-0.37$).</p>
+      <p>In cooperative regimes (RoboTwin 2.0), yes: forward sampling alone gains up to $+12.8$ points with $0\%$ added parameters. Under sharp task conflict, however, <strong>non-negative weights $q^\star(i,b) \ge 0$ cannot cancel opposing gradient directions</strong> inside conflicted modules (such as <em>Language</em>, where schedule-integrated cosines remain $-0.20$ to $-0.37$).</p>
     </div>
   </div>
 
@@ -410,7 +497,19 @@
     </div>
 
     <div class="fig-card soft">
-      <img class="fig-svg" src="assets/figs/fig3_2_backward_suga.svg?v=20261202d" alt="Backward Surgery: compact context thumbnail of localized conflict driving two-path module backpropagation and the 4 by 5 online gate matrix alpha">
+      <div class="viz-grid duo" id="vBackward">
+        <div class="viz-panel">
+          <p class="viz-title"><b>(a)</b>Two-path module backprop</p>
+          <p class="viz-sub">Forward pass: $h_{\mathrm{out}} = W_m h_{\mathrm{in}} + \Delta W_m^{(i)} h_{\mathrm{in}}$</p>
+          <div class="chart" id="vBackFlow"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(b)</b>Online gate matrix $\alpha_i^{(m)}$</p>
+          <p class="viz-sub">Hover over a cell to inspect that task–module gradient gate.</p>
+          <div class="chart" id="vBackGate"></div>
+        </div>
+      </div>
+      <noscript><img class="fig-svg" src="assets/figs/fig3_2_backward_suga.svg?v=20261202d" alt="Backward Surgery: compact context thumbnail of localized conflict driving two-path module backpropagation and the 4 by 5 online gate matrix alpha"></noscript>
     </div>
   </div>
 
@@ -425,11 +524,12 @@
     </div>
     <div class="method-prose" style="margin-bottom:12px">
       <p>
-        Every $K = 2000$ steps, a single alignment probe on $\mathcal{D}_{\mathrm{val}}$ updates the 4-D EMA tensor $\bar{A}^{(m)}_{j,i,b}$, closing the loop between forward curriculum $q^\star(i, t)$ and backward module gates $\alpha_i^{(m)}$:
+        Every $K = 2000$ steps, a single alignment probe on $\mathcal{D}_{\mathrm{val}}$ updates the 4-D EMA tensor $\bar{A}^{(m)}_{j,i,b}$ and refreshes both the forward curriculum $q^\star(i, t)$ and backward module gates $\alpha_i^{(m)}$:
       </p>
     </div>
     <div class="fig-card soft">
-      <img class="fig-svg" src="assets/figs/fig3_3_closed_loop.svg?v=20261202d" alt="Closed-loop online SuGA training architecture connecting modular policy backbone and periodic alignment probe">
+      <div class="chart-scroll"><div class="chart" id="vLoop"></div></div>
+      <noscript><img class="fig-svg" src="assets/figs/fig3_3_closed_loop.svg?v=20261202d" alt="Closed-loop online SuGA training architecture connecting modular policy backbone and periodic alignment probe"></noscript>
     </div>
   </div>
 
@@ -465,19 +565,19 @@
           <div class="alg-indent">
             <p>Sample $i \sim p^\star(i)$, $b \sim \pi^\star(\cdot \mid i)$, $t \sim r_0(\cdot \mid \mathcal{B}_b)$, $(o,a) \sim \mathcal{D}_i^{\mathrm{tr}}$</p>
             <p>Forward velocity loss $\ell_\theta(o,a,t,\epsilon)$ using $W_m^{(i)} = W_m + \Delta W_m^{(i)}$</p>
-            <p class="alg-line"><span>Scale trunk $g_i^{\mathrm{trunk},m} \gets \alpha_i^{(m)} g_i^{\mathrm{trunk},m}$; keep $g_i^{\mathrm{LoRA},m}$ at $1\times$</span><span class="alg-tag green">◀ Two-path step</span></p>
+            <p class="alg-line"><span>Scale trunk $g_i^{\mathrm{trunk},m} \gets \alpha_i^{(m)} g_i^{\mathrm{trunk},m}$ and keep $g_i^{\mathrm{LoRA},m}$ at $1\times$</span><span class="alg-tag green">◀ Two-path step</span></p>
           </div>
-          <p style="margin-top:8px"><strong>Inference:</strong> Standard ODE integration with $W_m + \Delta W_m^{(i)}$ ($0$ probe overhead; $4.1\times\text{--}5.0\times$ smaller than $T$ specialists).</p>
+          <p style="margin-top:8px"><strong>Inference:</strong> Standard ODE integration with $W_m + \Delta W_m^{(i)}$ ($0$ probe overhead, $4.1\times\text{--}5.0\times$ smaller than $T$ specialists).</p>
         </div>
       </div>
     </figure>
 
     <div class="practitioner-box disclosure-panel" id="pracPanel" hidden>
       <ul>
-        <li><strong>Low probe overhead:</strong> Evaluating the full $T \times T \times B \times M$ tensor every $K = 2000$ steps requires only $T + TB$ additive backward passes (not $T^2 B$), and caching $t$-independent vision/language prefix activations keeps total wall-clock overhead small.</li>
-        <li><strong>Stationary validation signal:</strong> Held-out validation gradients $g_j^{\mathrm{val}}$ always sample $t$ from the fixed native density $r_0$ via quantile stratification $t_n = F_0^{-1}(u_n)$, preventing moving-target drift as $q^\star$ adapts.</li>
-        <li><strong>Shared probe settings across benchmarks:</strong> probe interval $K = 2000$ steps across $B = 8$ quantile flow bins with strict no-regression $\delta_j = 0$ and modular gate floor $\alpha_{\min} \in [0.5, 0.75]$ (per-backbone controller $\tau$ and adapter scopes in Appendix B).</li>
-        <li><strong>Online default vs. economical LoRA scopes:</strong> forward control and backward gating run online out of the box (with all-module routed LoRA by default); to minimize adapter footprint (<em>Econ.</em>), one can run LoRA-free SuGA first and attach routed LoRA only to persistently conflicted modules in the next run.</li>
+        <li><strong>Low probe overhead:</strong> Evaluating the full $T \times T \times B \times M$ tensor every $K = 2000$ steps requires only $T + TB$ additive backward passes (not $T^2 B$), and caching $t$-independent vision/language prefix activations keeps probing to $0.9\%\text{--}1.0\%$ of training wall-time.</li>
+        <li><strong>Stationary validation signal:</strong> Held-out validation gradients $g_j^{\mathrm{val}}$ always sample $t$ from the fixed native density $r_0$ via quantile stratification $t_n = F_0^{-1}(u_n)$, so the validation target stays stationary as $q^\star$ adapts.</li>
+        <li><strong>Shared probe settings across benchmarks:</strong> Probe interval $K = 2000$ steps across $B = 8$ quantile flow bins with strict no-regression $\delta_j = 0$ and modular gate floor $\alpha_{\min} \in [0.5, 0.75]$ (per-backbone controller $\tau$ and adapter scopes in Appendix B).</li>
+        <li><strong>Online default vs. economical LoRA scopes:</strong> Forward control and backward gating run online out of the box with all-module routed LoRA by default. To minimize adapter footprint (<em>Econ.</em>), one can run LoRA-free SuGA first and attach routed LoRA only to persistently conflicted modules ($&gt;20\%$ conflict rate).</li>
       </ul>
     </div>
   </div>
@@ -493,28 +593,50 @@
     <p class="analysis-kicker">4 · Experiments</p>
     <h2 class="section-heading">Results Across Simulation &amp; Physical Bimanual Robots</h2>
     <p class="analysis-subtitle">
-      Evaluated across 3 bimanual manipulation suites (ABC-Sim, RoboTwin 2.0, physical ABC-Real) and 3 foundation backbones ($\pi_{0.5}$, ABC-DiT, 5B XR-1; ${}^\dagger$ denotes training-time RTC).
+      Evaluated across 3 bimanual manipulation suites (ABC-Sim, RoboTwin 2.0, physical ABC-Real) and 3 foundation backbones ($\pi_{0.5}$, ABC-DiT, 5B XR-1, where ${}^\dagger$ denotes training-time RTC).
     </p>
     <div class="prose">
       <p>
-        Across all benchmarks, <strong>Specialists ($\mathrm{ST}$)</strong> train one dedicated checkpoint per skill, whereas <strong>Naïve $\mathrm{MT}$</strong> and <strong>$\mathrm{MT}+\text{SuGA}$</strong> fine-tune the exact same pretrained checkpoint on the identical pooled dataset under matched batch sizes and steps.
+        Across all benchmarks, <strong>Specialists ($\mathrm{ST}$)</strong> train one dedicated checkpoint per skill, whereas <strong>Naive $\mathrm{MT}$</strong> and <strong>$\mathrm{MT}+\text{SuGA}$</strong> fine-tune the exact same pretrained checkpoint on the identical pooled dataset under matched batch sizes and steps.
       </p>
     </div>
   </div>
 
   <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig4_1_overall_results.svg?v=20261202d" alt="Cross-backbone and cross-benchmark strict success summary across ABC-Sim, RoboTwin 2.0, and Physical ABC-Real">
+      <div class="legend">
+        <span><i class="k st"></i>Single-task specialists (ST)</span>
+        <span><i class="k mt"></i>Naive multi-task (MT)</span>
+        <span><i class="k su"></i>MT + SuGA (ours)</span>
+      </div>
+      <div class="viz-grid trio">
+        <div class="viz-panel">
+          <p class="viz-title"><b>(a)</b>ABC-Sim</p>
+          <p class="viz-sub">Mean strict success on four backbones</p>
+          <div class="chart" id="vSumSim"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(b)</b>RoboTwin 2.0</p>
+          <p class="viz-sub">Forward controller only, no added parameters</p>
+          <div class="chart" id="vSumRT"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(c)</b>Physical ABC-Real</p>
+          <p class="viz-sub">Strict success and stage progress</p>
+          <div class="chart" id="vSumReal"></div>
+        </div>
+      </div>
+      <noscript><img class="fig-svg" src="assets/figs/fig4_1_overall_results.svg?v=20261202d" alt="Cross-backbone and cross-benchmark strict success summary across ABC-Sim, RoboTwin 2.0, and Physical ABC-Real"></noscript>
     </div>
     <p class="fig-caption">
-      <strong>Cross-backbone and cross-benchmark summary (strict success &amp; stage progress %).</strong> <strong>(a) ABC-Sim:</strong> SuGA recovers $51\%\text{--}95\%$ of the specialist gap on conflicted backbones and beats both ST and MT on XR-1$^\dagger$ ($70.8\%$). <strong>(b) RoboTwin 2.0:</strong> forward controller alone ($0\%$ added params) boosts domain-randomized manipulation by $+8.4$ and $+12.8$ pts over MT. <strong>(c) Physical ABC-Real:</strong> $+35.0$ SR ($+27.7$ progress) rescue on $\pi_{0.5}^{\dagger}$ and $+10.0$ SR above $3\times$ specialists on XR-1$^\dagger$.
+      <strong>Cross-backbone and cross-benchmark summary (strict success &amp; stage progress %).</strong> <strong>(a) ABC-Sim:</strong> SuGA recovers $51\%\text{--}95\%$ of the specialist gap on conflicted backbones and surpasses both ST and MT on XR-1$^\dagger$ ($70.8\%$). <strong>(b) RoboTwin 2.0:</strong> the forward controller alone ($0\%$ added parameters) lifts domain-randomized manipulation by $+8.4$ and $+12.8$ points over MT. <strong>(c) Physical ABC-Real:</strong> SuGA gains $+35.0$ SR ($+27.7$ progress) over MT on $\pi_{0.5}^{\dagger}$ and surpasses $3\times$ specialists by $+10.0$ SR on XR-1$^\dagger$.
     </p>
   </figure>
 
   <div class="result-highlight">
-    <p class="result-big">One consolidated policy.<br><span>Rescues skill collapse &amp; beats $3\times$ specialists.</span></p>
+    <p class="result-big">One consolidated policy.<br><span>Rescues skill collapse &amp; surpasses $3\times$ specialists.</span></p>
     <p>
-      SuGA adapts automatically to each workload: amplifying motor synergy with <strong>$0\%$ added parameters</strong> when gradients align, and shielding shared representations to beat separate specialists when tasks clash.
+      SuGA adapts automatically to each workload: it amplifies motor transfer with <strong>$0\%$ added parameters</strong> when gradients align, and shields shared representations to surpass separate specialists when tasks clash.
     </p>
   </div>
 
@@ -523,14 +645,16 @@
     <h3 class="step-title" style="margin-bottom:8px">Do Both Forward and Backward Ingredients Matter?</h3>
     <div class="prose">
       <p>
-        On conflicted ABC-Sim ($\pi_{0.5}$), adding forward task–flow scheduling alone improves over naïve MT ($37.0\% \to 40.8\%$), while attaching routed LoRA <em>without</em> trunk gating leaves shared weights exposed ($41.2\%$). Pairing <strong>forward scheduling + routed LoRA + task$\times$module gating</strong> achieves the strongest performance ($46.8\%$, $+9.8$ pts).
+        On conflicted ABC-Sim ($\pi_{0.5}$), adding forward task–flow scheduling alone improves over naive MT ($37.0\% \to 40.8\%$), while attaching routed LoRA <em>without</em> trunk gating leaves shared weights exposed ($41.2\%$). Pairing <strong>forward scheduling + routed LoRA + task$\times$module gating</strong> achieves the strongest performance ($46.8\%$, $+9.8$ points).
       </p>
     </div>
   </div>
 
   <figure class="fig-med" style="max-width:780px">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig4_2_ablation.svg?v=20261202d" alt="Controlled component ablation on ABC-Sim pi0.5 comparing forward curriculum, routed LoRA, global gate, and full SuGA">
+      <div class="hbars" id="vAblation"></div>
+      <p class="viz-axis">Mean strict task success on ABC-Sim ($\pi_{0.5}$), where the dashed line marks naive multi-task.</p>
+      <noscript><img class="fig-svg" src="assets/figs/fig4_2_ablation.svg?v=20261202d" alt="Controlled component ablation on ABC-Sim pi0.5 comparing forward curriculum, routed LoRA, global gate, and full SuGA"></noscript>
     </div>
     <p class="fig-caption">
       <strong>Controlled component ablation on ABC-Sim ($\pi_{0.5}$).</strong> Module-specific trunk gating outperforms a single global task gate ($46.8\%$ vs. $44.4\%$) because global concatenation masks localized Language conflict.
@@ -543,14 +667,29 @@
     <h3 class="section-heading" style="font-size:clamp(22px,2.5vw,28px)">Physical Bimanual Manipulation on I2RT YAM-Ultra</h3>
     <div class="prose">
       <p>
-        We evaluate $20$ autonomous closed-loop rollouts per task across <em>Sort Legos</em> ($4{,}528$ demos), <em>Mid-Air Pen Insertion</em> ($800$ demos), and <em>Bottle-Cap Unscrewing</em> ($299$ demos). Under natural task conflict and $15\times$ data imbalance, naïve MT on $\pi_{0.5}^{\dagger}$ collapses to <strong class="coral">$0\%$</strong> on both precision tasks; <strong>SuGA</strong> restores all three ($55.0\%$ mean) and <strong>surpasses dedicated specialists on every single task</strong> on XR-1$^\dagger$ ($66.7\%$ vs. $56.7\%$).
+        We evaluate $20$ autonomous closed-loop rollouts per task across <em>Sort Lego bricks</em> ($4{,}528$ demos), <em>Insert pen into cap</em> ($800$ demos), and <em>Unscrew bottle cap</em> ($299$ demos). Under cross-task conflict and $15\times$ data imbalance, naive MT on $\pi_{0.5}^{\dagger}$ collapses to <strong class="coral">$0\%$</strong> on both precision tasks. <strong>SuGA</strong> restores all three ($55.0\%$ mean SR) and <strong>surpasses dedicated specialists on every task</strong> on XR-1$^\dagger$ ($66.7\%$ vs. $56.7\%$).
       </p>
     </div>
   </div>
 
   <figure class="fig-wide">
     <div class="fig-card">
-      <img class="fig-svg" src="assets/figs/fig4_3_physical_results.svg?v=20261202d" alt="Physical ABC-Real per-task autonomous success rates for pi0.5 and XR-1">
+      <div class="legend">
+        <span><i class="k st"></i>Single-task specialists (three models)</span>
+        <span><i class="k mt"></i>Naive multi-task (one model)</span>
+        <span><i class="k su"></i>MT + SuGA (ours, one model)</span>
+      </div>
+      <div class="viz-grid duo">
+        <div class="viz-panel">
+          <p class="viz-title"><b>(a)</b>$\pi_{0.5}^\dagger$ (3.6B VLA), +35.0 over MT</p>
+          <div class="chart" id="vPhysPi"></div>
+        </div>
+        <div class="viz-panel">
+          <p class="viz-title"><b>(b)</b>XR-1$^\dagger$ (5.1B VLA+DiT), +10.0 over three specialists</p>
+          <div class="chart" id="vPhysXr"></div>
+        </div>
+      </div>
+      <noscript><img class="fig-svg" src="assets/figs/fig4_3_physical_results.svg?v=20261202d" alt="Physical ABC-Real per-task autonomous success rates for pi0.5 and XR-1"></noscript>
     </div>
     <p class="fig-caption">
       <strong>Physical ABC-Real per-task strict success (%) across 20 autonomous trials per task.</strong> Coral labels denote $0\%$ skill collapse.
@@ -621,13 +760,13 @@
         </div>
         <div class="regime-box">
           <small>Probe Diagnosis</small>
-          Pairwise conflict stays low ($\le 10\%$) across all modules while single-task data underfits visual variation.
+          Shared modules stay cooperative ($0\%$ Flow Expert conflict and $\le 15\%$ overall on $\pi_{0.5}$; $\le 3\%$ on XR-1) while single-task data underfits visual variation.
         </div>
         <div class="regime-arrow" aria-hidden="true"><svg viewBox="0 0 16 24"><line x1="8" y1="2" x2="8" y2="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="8,23 2.5,14.5 13.5,14.5" fill="currentColor"/></svg></div>
         <div class="regime-box rx">
           <small>Prescribed Surgery</small>
           <strong>Forward Controller ONLY</strong>
-          <b>0% added parameters</b>—joint task–flow curriculum $q^\star(i,t)$ harvests synergy and beats $5\times$ specialists.
+          <b>0% added parameters.</b> Joint task–flow curriculum $q^\star(i,t)$ amplifies cross-task transfer and surpasses $5\times$ specialists.
         </div>
         <div class="regime-gain">
           <span>+8.4 pts ($\pi_{0.5}$)</span>
@@ -643,17 +782,17 @@
         </div>
         <div class="regime-box">
           <small>Probe Diagnosis</small>
-          <b>ABC-DiT$^\dagger$:</b> Localized Vision/Cond. conflict ($45\%\text{--}50\%$), DiT synergistic.<br>
+          <b>ABC-DiT$^\dagger$:</b> Localized Vision and Cond. conflict ($45\%\text{--}50\%$), DiT cooperative.<br>
           <b>XR-1$^\dagger$:</b> Broad prior keeps conflict low ($\le 13\%$).
         </div>
         <div class="regime-arrow" aria-hidden="true"><svg viewBox="0 0 16 24"><line x1="8" y1="2" x2="8" y2="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="8,23 2.5,14.5 13.5,14.5" fill="currentColor"/></svg></div>
         <div class="regime-box rx">
           <small>Prescribed Surgery</small>
           <strong>Targeted / Minimal Surgery</strong>
-          Adapt only conflicted modules (<b>+0.15% active LoRA</b> on ABC-DiT$^\dagger$); minimal intervention when prior is aligned.
+          Adapt only conflicted modules (<b>+0.15% active LoRA</b> recovers 93% of the gap on ABC-DiT$^\dagger$), with minimal intervention when priors align.
         </div>
         <div class="regime-gain">
-          <span>+7.6 pts (ABC-DiT$^\dagger$)</span>
+          <span>+7.4 Econ. / +7.6 Full (ABC-DiT$^\dagger$)</span>
           <span>+2.4 pts (XR-1$^\dagger$)</span>
         </div>
       </div>
@@ -666,13 +805,13 @@
         </div>
         <div class="regime-box">
           <small>Probe Diagnosis</small>
-          Competing precision skills + physical domain shift trigger <b>severe multi-module conflict</b> across Vision, Language, &amp; DiT ($37\%\text{--}58\%$).
+          Competing precision skills and physical domain shift trigger <b>multi-module conflict</b> across Vision, Language, and DiT ($37\%\text{--}58\%$).
         </div>
         <div class="regime-arrow" aria-hidden="true"><svg viewBox="0 0 16 24"><line x1="8" y1="2" x2="8" y2="16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><polygon points="8,23 2.5,14.5 13.5,14.5" fill="currentColor"/></svg></div>
         <div class="regime-box rx">
           <small>Prescribed Surgery</small>
           <strong>Full Forward + Backward SuGA</strong>
-          Joint curriculum + modular trunk gates + routed LoRA (<b>+1.0%–4.2% active params</b>, <b>4.1×–5.0× smaller</b> than specialists)—beats ST on all 3 physical tasks on XR-1$^\dagger$.
+          Joint curriculum, modular trunk gates, and routed LoRA (<b>+1.0%–4.2% active params</b>, <b>4.1×–5.0× smaller</b> than specialists). Surpasses ST on all 3 physical tasks on XR-1$^\dagger$.
         </div>
         <div class="regime-gain">
           <span>ABC-Sim: +9.0 pts ($\pi_{0.5}^{\dagger}$)</span>
@@ -702,11 +841,12 @@
 <footer class="foot">
   <div class="col">
     <b>SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning</b> &nbsp;&middot;&nbsp;
-    Aditya Dutt, Rong Xue, Benjamin J Kolligs, <a href="https://junjieye.com/" target="_blank" rel="noopener">Junjie Ye</a>, <a href="https://yuliangguo.github.io/">Yuliang Guo<sup>&dagger;</sup></a>
+    <a href="https://adityadutt09.github.io/" target="_blank" rel="noopener">Aditya Dutt</a>, <a href="https://rongxuezoe.github.io/" target="_blank" rel="noopener">Rong Xue</a>, <a href="https://personal-site-abc.pages.dev/" target="_blank" rel="noopener">Benjamin J Kolligs</a>, <a href="https://junjieye.com/" target="_blank" rel="noopener">Junjie Ye</a>, <a href="https://yuliangguo.github.io/">Yuliang Guo<sup>&dagger;</sup></a>
     &nbsp;&middot;&nbsp; Maven Robotics &amp; USC &nbsp;&middot;&nbsp; <a href="suga_arxiv.pdf" target="_blank" rel="noopener">Paper PDF</a>
   </div>
 </footer>
 
-<script src="js/main.js?v=20261202c" defer></script>
+<script src="js/main.js?v=20261203c" defer></script>
+<script src="js/figs.js?v=20261203c" defer></script>
 </body>
 </html>
