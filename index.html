@@ -152,6 +152,51 @@
 
     <table id="publications-container" style="width:100%;border:0px;">
         <tbody>
+            <tr onmouseout="suga_stop()" onmouseover="suga_start()" class="publication selected">
+                <td style="padding:20px; width:40%; vertical-align:middle; text-align:center;">
+                    <div class="one">
+                    <div class="two" id="suga_image" style="top: 0; left: 0; z-index: 2; pointer-events: none; opacity: 0;">
+                        <video width="100%" muted autoplay loop playsinline style="border-radius: 6px; display: block;">
+                            <source src="images/suga.mp4?v=20261203" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <video width="100%" muted autoplay loop playsinline style="border-radius: 6px; display: block;">
+                        <source src="images/suga_teaser.mp4?v=20261203" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    </div>
+                    <script type="text/javascript">
+                    function suga_start() {
+                        document.getElementById('suga_image').style.opacity = "1";
+                    }
+                    function suga_stop() {
+                        document.getElementById('suga_image').style.opacity = "0";
+                    }
+                    suga_stop()
+                    </script>
+                </td>
+                <td style="padding:10px 20px;width:60%;vertical-align:middle">
+                    <a href="suga/">
+                    <span class="papertitle">SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning</span>
+                    </a>
+                    <br>
+                    <span class="pub-authors">Aditya Dutt,
+                    Rong Xue,
+                    Benjamin J Kolligs,
+                    Junjie Ye,
+                    <strong>Yuliang Guo</strong><sup>&dagger;</sup></span>
+                    <br>
+                    <span class="pub-badge pub-badge-outline">arXiv 2026</span>
+                    <br>
+                    [<a href="https://arxiv.org/abs/2612.06289">paper</a>]
+                    [<a href="suga/">project page</a>]
+                    [<a href="suga/#video">video</a>]
+                    <p></p>
+                    <p> <em>In robot post-training, can one multi-task policy match separate specialists?</em> SuGA explicitly measures mutual synergy and conflict in multi-task training, relying on unified gradient alignment to guide both a forward task&ndash;flow curriculum and backward gradient gating with task-routed LoRA. It rescues multi-task skill collapse and surpasses single-task specialists inside one consolidated policy with zero inference overhead.</p>
+                </td>
+            </tr>
+
             <tr class="publication selected">
                 <td style="padding:20px; width:40%; vertical-align:middle; text-align:center;">
                     <div class="one">

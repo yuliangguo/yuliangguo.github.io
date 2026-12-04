@@ -68,6 +68,43 @@
     });
   });
 
+  /* ── 3b. Overview Video Interactive Chapter Jump Bar ── */
+  const ovVid = $('#overviewVideo');
+  const ovChapters = $('#overviewChapters');
+  if (ovVid && ovChapters) {
+    const OV_SECS = [
+      { t: 0.0,   label: '0:00 · Overview' },
+      { t: 10.8,  label: '0:11 · Problem' },
+      { t: 49.1,  label: '0:49 · Flow Flip & Masking' },
+      { t: 97.8,  label: '1:38 · Forward & Backward SuGA' },
+      { t: 137.6, label: '2:18 · Benchmarks' },
+      { t: 185.9, label: '3:06 · Physical Rollouts' },
+      { t: 233.3, label: '3:53 · 3-Regime Law' }
+    ];
+    const btns = OV_SECS.map((sec, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.style.cssText = 'font-size:12.5px;padding:6px 10px';
+      b.textContent = sec.label;
+      if (idx === 0) b.classList.add('on');
+      b.addEventListener('click', () => {
+        ovVid.currentTime = sec.t;
+        ovVid.play().catch(() => {});
+        btns.forEach((el, j) => el.classList.toggle('on', j === idx));
+      });
+      ovChapters.appendChild(b);
+      return b;
+    });
+    const syncOvChapter = () => {
+      const ct = ovVid.currentTime || 0;
+      let active = 0;
+      OV_SECS.forEach((sec, idx) => { if (ct >= sec.t - 0.15) active = idx; });
+      btns.forEach((el, j) => el.classList.toggle('on', j === active));
+    };
+    ovVid.addEventListener('timeupdate', syncOvChapter);
+    ovVid.addEventListener('seeked', syncOvChapter);
+  }
+
   /* ── 4. Physical Robot Synchronized Rollout Player ── */
   const COMP_TABS = [
     {
@@ -109,8 +146,8 @@
     const holder = document.createElement('div');
     holder.className = 'fs-single';
     const v = document.createElement('video');
-    v.src = `comparisons/${curTab.id}_st_vs_mt_vs_suga.mp4?v=20261130a`;
-    v.poster = `assets/posters/${curTab.id}.jpg?v=20261130a`;
+    v.src = `comparisons/${curTab.id}_st_vs_mt_vs_suga.mp4?v=20261204a`;
+    v.poster = `assets/posters/${curTab.id}.jpg?v=20261204a`;
     v.controls = true;
     v.loop = true;
     v.muted = true;
