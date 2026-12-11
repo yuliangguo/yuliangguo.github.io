@@ -1,0 +1,202 @@
+% Compile: pdflatex -output-directory=/tmp data/YuliangGuo-CV.tex && cp /tmp/YuliangGuo-CV.pdf data/YuliangGuo-CV.pdf
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.78in,right=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{palatino}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[pdfusetitle]{hyperref}
+
+\definecolor{linkblue}{RGB}{0, 152, 217}
+
+\hypersetup{
+  pdftitle={Yuliang Guo - Curriculum Vitae},
+  pdfauthor={Yuliang Guo},
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  citecolor=linkblue
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.08}
+
+% Section heading (Junjie style: uppercase bold + full-width thin black rule)
+\newcommand{\cvsection}[2][]{%
+  \vspace{9pt}%
+  \noindent{\normalsize\bfseries\MakeUppercase{#2}}\hfill{\footnotesize\normalfont #1}\par\vspace{2pt}%
+  \hrule height 0.5pt\vspace{5pt}%
+}
+
+% Two-line entry header: Organization (bold left) / Location (right), Role (italic left) / Date (right)
+\newcommand{\cventry}[4]{%
+  \noindent\textbf{#1} \hfill #2\par
+  \noindent\textit{#3} \hfill #4\par
+}
+
+% Bracketed publication link in sky-blue
+\newcommand{\publink}[2]{[\href{#1}{#2}]}
+
+\begin{document}
+
+% ==================== HEADER ====================
+\begin{center}
+  {\LARGE\bfseries Yuliang Guo}\\[5pt]
+  {\small
+    \href{mailto:33yuliangguo@gmail.com}{\faEnvelope[regular]\ 33yuliangguo@gmail.com} \quad
+    \href{https://yuliangguo.github.io/}{\faHome\ yuliangguo.github.io} \quad
+    \href{https://scholar.google.com/citations?user=CP-YkUwAAAAJ&hl=en}{\faGraduationCap\ Google Scholar} \quad
+    \href{https://www.linkedin.com/in/yuliang-guo-01781a20/}{\faLinkedin\ LinkedIn}\\[3pt]
+    Redwood City, CA, USA
+  }
+\end{center}
+\vspace{-4pt}
+
+% ==================== RESEARCH INTERESTS ====================
+\cvsection{Research Interests}
+\textbf{Computer Vision, Physical AI, Robotics} --- My research focuses on enabling robotic AI systems to learn skills efficiently from real-world experience and generalize across embodiments and environments. I pursue this through three core pillars:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=3pt,parsep=0pt,label=\arabic*.]
+  \item \textbf{Unified 3D Perception} for zero-shot spatial understanding across diverse sensors, platforms, and scenes.
+  \item \textbf{Scalable Neural Reconstruction and Generation} for interactive world modeling and closed-loop simulation.
+  \item \textbf{Generalizable, Continual Robotic Learning} for sample-efficient skill acquisition through physical interaction.
+\end{enumerate}
+
+% ==================== WORK EXPERIENCE ====================
+\cvsection{Work Experience}
+
+\cventry{Maven Robotics}{Santa Clara, CA, USA}{Principal Scientist (Tech Lead in Robotic AI)}{2025/11 -- Present}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+  \item Lead the development of generalizable robotic foundation models for multi-task industrial manipulation.
+  \item Spearhead scalable real-robot data pipelines for high-throughput collection, curation, and quality filtering.
+  \item Architect post-training methodologies for dexterous, contact-rich manipulation, pushing policies to production-grade reliability for customer-site deployment.
+  \item Drive research on continual, data-efficient robotic learning from real-world physical experience.
+\end{itemize}
+\vspace{5pt}
+
+\cventry{Bosch Center for Artificial Intelligence}{Sunnyvale, CA, USA}{Lead Research Scientist (Tech Lead)}{2021 -- 2025/10}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+  \item Led and grew a research team in 3D vision, neural reconstruction, and physical AI.
+  \item Pioneered unified 3D perception with zero-shot generalization across diverse camera models (pinhole, fisheye, 360\textdegree), embodiments, and environments.
+  \item Developed generic-camera 3D Gaussian rendering, real-time open-vocabulary mapping, and generative digital twins for closed-loop simulation.
+  \item Delivered visuomotor policies for video-only autonomous parking and spatial AI perception for AR-assisted industrial assembly.
+\end{itemize}
+\vspace{5pt}
+
+\cventry{OPPO US Research Center}{Palo Alto, CA, USA}{Senior Research Scientist}{2019 -- 2020}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+  \item Developed real-time multi-person 3D human pose estimation for avatar motion control, alongside 3D perception and scene reconstruction for AR devices.
+\end{itemize}
+\vspace{5pt}
+
+\cventry{Baidu USA (Apollo Autonomous Driving)}{Sunnyvale, CA, USA}{Senior Research Engineer}{2018 -- 2019}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt,parsep=0pt]
+  \item Built monocular 3D lane perception and automatic camera calibration systems for the Baidu Apollo autonomous driving platform.
+\end{itemize}
+
+% ==================== EDUCATION ====================
+\cvsection{Education}
+
+\noindent\textbf{Brown University} \hfill Providence, RI, USA\par
+\noindent\textit{Ph.D.\ in Computer Science} (Advisors: Prof.\ Benjamin B.\ Kimia and Prof.\ Thomas Serre) \hfill 2012 -- 2018\par
+\noindent\textit{M.S.\ in Computer Engineering} (Advisor: Prof.\ Benjamin B.\ Kimia) \hfill 2009 -- 2011\par
+\vspace{4pt}
+
+\cventry{Shanghai Jiao Tong University}{Shanghai, China}{B.S.\ in Materials Science and Engineering}{2005 -- 2009}
+
+\newpage
+
+% ==================== SELECTED PUBLICATIONS ====================
+\cvsection[(\textsuperscript{*}Equal contribution;\; \textsuperscript{\dag}Project lead / corresponding author;\; Full list on \href{https://scholar.google.com/citations?user=CP-YkUwAAAAJ&hl=en}{Google Scholar})]{Selected Publications}
+
+\begin{enumerate}[leftmargin=1.9em,itemsep=3.5pt,topsep=1pt,parsep=0pt,label={[\arabic*]}]
+
+  \item Aditya Dutt, Rong Xue, Benjamin J.\ Kolligs, Junjie Ye, and \textbf{Yuliang Guo}\textsuperscript{\dag}.
+  ``SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning,''
+  \textit{arXiv:2612.06289}, 2026.
+  \publink{https://arxiv.org/abs/2612.06289}{paper}\publink{https://yuliangguo.github.io/suga/}{project}
+
+  \item Junjie Ye, Yiqi Zhao, Muchen Xu, Celina Shiyu Wang, Hao Dong, Ruohai Ge, Rong Xue, Benjamin J.\ Kolligs, Aditya Dutt, Sasanka Nagavalli, Nassim A.\ Samad, Gaurav S.\ Sukhatme, Jyotirmoy V.\ Deshmukh, Yue Wang\textsuperscript{\dag}, and \textbf{Yuliang Guo}\textsuperscript{\dag}.
+  ``Z-sight: Unifying Vision-Language-Action and Latent World Modeling,''
+  \textit{arXiv:2611.24940}, 2026.
+  \publink{https://arxiv.org/abs/2611.24940}{paper}\publink{https://github.com/Jay-Ye/Z-sight}{code}\publink{https://junjieye.com/Z-sight/}{project}
+
+  \item Fangzhou Lin, Yuping Wang, \textbf{Yuliang Guo}\textsuperscript{\dag}, Zixun Huang, Xinyu Huang, Haichong Zhang, Kazunori Yamada, Zhengzhong Tu, Liu Ren, and Ziming Zhang.
+  ``NexusFlow: Unifying Disparate Tasks under Partial Supervision via Invertible Flow Networks,''
+  in \textit{CVPR}, 2026.
+  \publink{https://arxiv.org/abs/2512.06251}{paper}\publink{https://github.com/ark1234/NexusFlow}{code}
+
+  \item Ting-Hsuan Chen, Ying-Huan Chen, Tao Tu, Jie-Ying Lee, Cho-Ying Wu, Fangzhou Lin, Hengyuan Zhang, David Paz, Xinyu Huang, \textbf{Yuliang Guo}\textsuperscript{\dag}, Yu-Lun Liu, Yue Wang, and Liu Ren.
+  ``Pantheon360: Taming Digital Twin Generation via 3D-Aware 360\textdegree\ Video Diffusion,''
+  in \textit{CVPR}, 2026.
+  \publink{https://arxiv.org/abs/2605.25449}{paper}\publink{https://koi953215.github.io/pantheon360_page/}{project}
+
+  \item Girish Chandar Ganesan, \textbf{Yuliang Guo}, Liu Ren, and Xiaoming Liu.
+  ``UniDAC: Universal Metric Depth Estimation for Any Camera,''
+  in \textit{CVPR}, 2026.
+  \publink{https://arxiv.org/abs/2603.27105}{paper}\publink{https://github.com/girish1511/UniDAC}{code}\publink{https://girish1511.github.io/UniDAC/}{project}
+
+  \item Zixun Huang, Cho-Ying Wu, \textbf{Yuliang Guo}\textsuperscript{\dag}, Xinyu Huang, and Liu Ren.
+  ``3DGEER: 3D Gaussian Rendering Made Exact and Efficient for Generic Cameras,''
+  in \textit{ICLR}, 2026.
+  \publink{https://arxiv.org/abs/2505.24053}{paper}\publink{https://github.com/boschresearch/3dgeer}{code}\publink{https://zixunh.github.io/3d-geer/}{project}
+
+  \item Saimouli Katragadda, Cho-Ying Wu, \textbf{Yuliang Guo}\textsuperscript{\dag}, Xinyu Huang, Guoquan Huang, and Liu Ren.
+  ``Online Language Splatting,''
+  in \textit{ICCV}, 2025.
+  \publink{https://arxiv.org/abs/2503.09447}{paper}\publink{https://github.com/rpng/online_lang_splatting}{code}\publink{https://saimouli.github.io/onlineLang/}{project}
+
+  \item \textbf{Yuliang Guo}\textsuperscript{\dag}, Sparsh Garg, S.\ Mahdi H.\ Miangoleh, Xinyu Huang, and Liu Ren.
+  ``Depth Any Camera: Zero-Shot Metric Depth Estimation from Any Camera,''
+  in \textit{CVPR}, 2025.
+  \publink{https://arxiv.org/abs/2501.02464}{paper}\publink{https://github.com/yuliangguo/depth_any_camera}{code}\publink{https://yuliangguo.github.io/depth-any-camera/}{project}
+
+  \item \textbf{Yuliang Guo}\textsuperscript{\dag}, Abhinav Kumar, Cheng Zhao, Ruoyu Wang, Xinyu Huang, and Liu Ren.
+  ``SUP-NeRF: A Streamlined Unification of Pose Estimation and NeRF for Monocular 3D Object Reconstruction,''
+  in \textit{ECCV}, 2024.
+  \publink{https://arxiv.org/abs/2403.15705}{paper}\publink{https://github.com/abhi1kumar/SUP-NeRF}{code}\publink{https://yuliangguo.github.io/supnerf/}{project}
+
+  \item Abhinav Kumar, \textbf{Yuliang Guo}, Xinyu Huang, Liu Ren, and Xiaoming Liu.
+  ``SeaBird: Segmentation in Bird's View with Dice Loss Improves Monocular 3D Detection of Large Objects,''
+  in \textit{CVPR}, 2024.
+  \publink{https://arxiv.org/abs/2403.20318}{paper}\publink{https://github.com/abhi1kumar/SeaBird}{code}\publink{http://cvlab.cse.msu.edu/project-seabird.html}{project}
+
+  \item Yuhao Ge, Hong-Xing Yu, Cheng Zhao, \textbf{Yuliang Guo}, Xinyu Huang, Liu Ren, Laurent Itti, and Jiajun Wu.
+  ``3D Copy-Paste: Physically-Plausible Object Insertion for Monocular 3D Detection,''
+  in \textit{NeurIPS}, 2023.
+  \publink{https://arxiv.org/abs/2312.05277}{paper}\publink{https://github.com/gyhandy/3D-Copy-Paste}{code}\publink{https://gyhandy.github.io/3D-Copy-Paste/}{project}
+
+  \item Yuyan Li\textsuperscript{*}, \textbf{Yuliang Guo}\textsuperscript{*}, Zhixin Yan, Xinyu Huang, Ye Duan, and Liu Ren.
+  ``OmniFusion: 360 Monocular Depth Estimation via Geometry-Aware Fusion,''
+  in \textit{CVPR}, 2022. (\textit{Oral Presentation})
+  \publink{https://arxiv.org/abs/2203.00838}{paper}\publink{https://github.com/yuyanli0831/OmniFusion}{code}
+
+  \item Nathaniel Merrill, \textbf{Yuliang Guo}, Xingxing Zuo, Xinyu Huang, Stefan Leutenegger, Xi Peng, Liu Ren, and Guoquan Huang.
+  ``Symmetry and Uncertainty-Aware Object SLAM for 6DoF Object Pose Estimation,''
+  in \textit{CVPR}, 2022.
+  \publink{https://arxiv.org/abs/2205.01823}{paper}\publink{https://github.com/rpng/suo_slam}{code}
+
+  \item \textbf{Yuliang Guo}\textsuperscript{\dag}, Guang Chen, Peitao Zhao, Weide Zhang, Jinghao Miao, Jingao Wang, and Tae Eun Choe.
+  ``Gen-LaneNet: A Generalized and Scalable Approach for 3D Lane Detection,''
+  in \textit{ECCV}, 2020.
+  \publink{https://arxiv.org/abs/2003.10656}{paper}\publink{https://github.com/yuliangguo/Pytorch_Generalized_3D_Lane_Detection}{code}
+
+  \item Benjamin B.\ Kimia, Xiaoyan Li, \textbf{Yuliang Guo}, and Amir Tamrakar.
+  ``Differential Geometry in Edge Detection: Accurate Estimation of Position, Orientation and Curvature,''
+  in \textit{IEEE TPAMI}, 2018.
+  \publink{https://github.com/yuliangguo/Differential_Geometry_in_Edge_Detection}{code}
+
+\end{enumerate}
+
+% ==================== ACADEMIC SERVICE & LEADERSHIP ====================
+\cvsection{Academic Service \& Leadership}
+\noindent\textbf{Workshop Co-Organizer}, \textit{Deployment of Foundation Models for Embodied AI}, CVPR \hfill 2026\par\vspace{2pt}
+\noindent\textbf{Invited Panelist}, \textit{PI\textsuperscript{2} Workshop} \hfill 2025\par\vspace{2pt}
+\noindent\textbf{Session Co-Chair}, \textit{Robot Mapping 2}, ICRA \hfill 2025\par\vspace{3pt}
+\noindent\textbf{Reviewer} for CVPR, ICCV, ECCV, NeurIPS, ICLR, ICRA, IROS, IEEE TPAMI, and IEEE RA-L.
+
+\end{document}
